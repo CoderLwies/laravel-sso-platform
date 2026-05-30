@@ -11,10 +11,15 @@ class UserInfoController extends Controller
     {
         $user = $request->user();
 
+        $roles = $user->getRoleNames()->toArray();
+        $permissions = $user->getAllPermissions()->pluck('name')->toArray();
+
         return response()->json([
             'sub' => (string) $user->id,
             'name' => $user->name,
             'email' => $user->email,
+            'roles' => $roles,
+            'permissions' => $permissions,
             'updated_at' => $user->updated_at->toIso8601String(),
         ]);
     }

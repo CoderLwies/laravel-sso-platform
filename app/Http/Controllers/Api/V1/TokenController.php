@@ -52,11 +52,16 @@ class TokenController extends Controller
             return response()->json(['error' => 'invalid_user'], 400);
         }
 
+        $roles = $user->getRoleNames()->toArray();
+        $permissions = $user->getAllPermissions()->pluck('name')->toArray();
+
         $accessToken = $this->tokenService->issueAccessToken([
             'sub' => (string) $user->id,
             'name' => $user->name,
             'email' => $user->email,
             'client_id' => $request->client_id,
+            'roles' => $roles,
+            'permissions' => $permissions,
         ]);
 
         $refreshToken = bin2hex(random_bytes(32));
