@@ -17,7 +17,7 @@ class RoleController extends Controller
 
     public function create()
     {
-        $permissions = Permission::orderBy('name')->get()->groupBy('guard_name');
+        $permissions = Permission::orderBy('subsystem')->orderBy('name')->get();
         return view('admin.roles.create', compact('permissions'));
     }
 
@@ -39,7 +39,7 @@ class RoleController extends Controller
 
     public function edit(Role $role)
     {
-        $permissions = Permission::orderBy('name')->get()->groupBy('guard_name');
+        $permissions = Permission::orderBy('subsystem')->orderBy('name')->get();
         $rolePermissions = $role->permissions->pluck('id')->toArray();
         return view('admin.roles.edit', compact('role', 'permissions', 'rolePermissions'));
     }

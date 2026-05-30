@@ -20,22 +20,28 @@
         </div>
 
         <div class="mb-4">
-            <label class="block text-sm font-medium mb-2">权限</label>
+            <label class="block text-sm font-medium mb-2">权限（按子系统分组）</label>
             @if($permissions->isEmpty())
                 <p class="text-gray-400 text-sm">暂无权限点，请先在「权限管理」中创建</p>
             @else
-                @foreach($permissions as $guard => $perms)
-                    <div class="mb-3">
-                        <p class="text-xs text-gray-400 mb-1 uppercase">{{ $guard }}</p>
-                        <div class="grid grid-cols-4 gap-2">
-                            @foreach($perms as $perm)
-                            <label class="flex items-center gap-2 text-sm">
-                                <input type="checkbox" name="permissions[]" value="{{ $perm->id }}">
-                                {{ $perm->name }}
-                            </label>
-                            @endforeach
-                        </div>
+                @php $grouped = $permissions->groupBy(function($p) { return $p->subsystem ?? '__通用__'; }); @endphp
+                @foreach($grouped as $subsystem => $perms)
+                <div class="mb-4 border rounded">
+                    <div class="px-3 py-2 bg-gray-50 border-b font-medium text-sm">
+                        @if($subsystem === '__通用__') 📦 通用权限
+                        @else 📂 {{ $subsystem }}
+                        @endif
+                        <span class="text-xs text-gray-400 font-normal ml-1">({{ $perms->count() }})</span>
                     </div>
+                    <div class="p-3 grid grid-cols-3 gap-2">
+                        @foreach($perms as $perm)
+                        <label class="flex items-center gap-2 text-sm">
+                            <input type="checkbox" name="permissions[]" value="{{ $perm->id }}">
+                            <code class="text-xs">{{ $perm->name }}</code>
+                        </label>
+                        @endforeach
+                    </div>
+                </div>
                 @endforeach
             @endif
         </div>
