@@ -25,6 +25,27 @@ class UserManagementTest extends TestCase
         $response->assertSee($this->targetUser->email);
     }
 
+    public function test_admin_can_create_user(): void
+    {
+        $response = $this->actingAs($this->admin)->post('/admin/users', [
+            'name' => '新用户',
+            'email' => 'new@test.com',
+            'password' => 'Password1',
+        ]);
+        $response->assertRedirect();
+        $this->assertDatabaseHas('users', ['email' => 'new@test.com']);
+    }
+
+    public function test_admin_can_edit_user(): void
+    {
+        $response = $this->actingAs($this->admin)->put("/admin/users/{$this->targetUser->id}", [
+            'name' => '新名字',
+            'email' => $this->targetUser->email,
+        ]);
+        $response->assertRedirect();
+        $this->assertDatabaseHas('users', ['name' => '新名字']);
+    }
+
     public function test_admin_can_assign_roles(): void
     {
         $role = Role::create(['name' => 'viewer']);
@@ -39,10 +60,25 @@ class UserManagementTest extends TestCase
     {
         $role = Role::create(['name' => 'temp']);
         $this->targetUser->assignRole($role);
+
         $response = $this->actingAs($this->admin)->post("/admin/users/{$this->targetUser->id}/roles", [
             'roles' => [],
         ]);
         $response->assertRedirect();
         $this->assertTrue($this->targetUser->fresh()->roles->isEmpty());
+    }
+
+    public function test_admin_cannot_delete_self(): void
+    {
+        $response = $this->actingAs($this->admin)->delete("/admin/users/{$this->admin->id}");
+        $response->assertSessionHasErrors();
+        $this->assertDatabaseHas('users', ['id' => $this->admin->id]);
+    }
+
+    public function test_admin_can_delete_other_user(): void
+    {
+        $response = $this->actingAs($this->admin)->delete("/admin/users/{$this->targetUser->id}");
+        $response->assertRedirect();
+        $this->assertDatabaseMissing('users', ['id' => $this->targetUser->id]);
     }
 }

@@ -16,8 +16,9 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('clients', ClientController::class)->names('clients');
     Route::resource('roles', RoleController::class)->names('roles');
     Route::resource('permissions', PermissionController::class)->names('permissions')->only(['index', 'store', 'destroy']);
-    Route::resource('users', UserController::class)->names('users')->only(['index', 'show']);
+    Route::resource('users', UserController::class)->names('users');
     Route::post('users/{user}/roles', [UserController::class, 'assignRoles'])->name('users.assign-roles');
+    Route::post('users/{user}/password', [UserController::class, 'updatePassword'])->name('users.update-password');
 
     Route::get('audit', [AuditController::class, 'index'])->name('audit.index');
 
