@@ -14,6 +14,25 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+// OIDC Discovery 端点
+Route::get('/.well-known/openid-configuration', function () {
+    $url = config('app.url');
+    return response()->json([
+        'issuer' => $url,
+        'authorization_endpoint' => $url . '/oauth/authorize',
+        'token_endpoint' => $url . '/oauth/token',
+        'userinfo_endpoint' => $url . '/oauth/userinfo',
+        'introspection_endpoint' => $url . '/oauth/introspect',
+        'jwks_uri' => $url . '/.well-known/jwks.json',
+        'response_types_supported' => ['code'],
+        'grant_types_supported' => ['authorization_code'],
+        'subject_types_supported' => ['public'],
+        'id_token_signing_alg_values_supported' => ['RS256'],
+        'token_endpoint_auth_methods_supported' => ['client_secret_post'],
+        'claims_supported' => ['sub', 'name', 'email'],
+    ]);
+})->name('oidc.discovery');
+
 // OIDC 端点
 Route::prefix('oauth')->group(function () {
     Route::get('/authorize', [App\Http\Controllers\Api\V1\AuthorizeController::class, 'authorize'])
