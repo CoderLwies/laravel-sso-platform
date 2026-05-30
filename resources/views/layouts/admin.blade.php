@@ -17,6 +17,8 @@
                 <a href="{{ route('admin.roles.index') }}" class="text-sm text-gray-600 hover:text-gray-900">角色</a>
                 <a href="{{ route('admin.permissions.index') }}" class="text-sm text-gray-600 hover:text-gray-900">权限</a>
                 <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-600 hover:text-gray-900">用户</a>
+                <a href="{{ route('admin.sessions.index') }}" class="text-sm text-gray-600 hover:text-gray-900">会话</a>
+                <a href="{{ route('admin.audit.index') }}" class="text-sm text-gray-600 hover:text-gray-900">审计</a>
             </div>
             <div>
                 <span class="text-sm text-gray-500">{{ auth()->user()->name ?? '' }}</span>

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AuditService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -21,7 +22,10 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            Auth::user()->update(['last_login_at' => now()]);
+            $user = Auth::user();
+            $user->update(['last_login_at' => now()]);
+
+            app(AuditService::class)->login($user->id, $request);
 
             if ($request->session()->has('oauth_intent')) {
                 return redirect($request->session()->pull('oauth_intent'));
