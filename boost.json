@@ -13,6 +13,7 @@
     "skills": [
         "laravel-best-practices",
         "passport-development",
+        "livewire-development",
         "pest-testing"
     ]
 }
