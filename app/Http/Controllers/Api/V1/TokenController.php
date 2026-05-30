@@ -4,14 +4,17 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Services\TokenService;
+use App\Services\TokenBlacklistService;
 use Illuminate\Http\Request;
 use Laravel\Passport\Client;
 use App\Models\User;
+use App\Models\AuditLog;
 
 class TokenController extends Controller
 {
     public function __construct(
-        private TokenService $tokenService
+        private TokenService $tokenService,
+        private TokenBlacklistService $blacklist
     ) {}
 
     public function issue(Request $request)
@@ -87,5 +90,20 @@ class TokenController extends Controller
             'sub' => $claims['sub'] ?? null,
             'client_id' => $claims['client_id'] ?? null,
         ]);
+    }
+
+    public function revoke(Request $request)
+    {
+        $request->validate(['token' => 'required|string']);
+
+        $jti = $this->tokenService->getJtiFromToken($request->token);
+        if (!$jti) {
+            return response()->json(['error' => 'invalid_token'], 400);
+        }
+
+        // 黑名单保留到 Token 原始过期时间（默认 1 小时后）
+        $this->blacklist->revoke($jti, now()->addHour()->timestamp);
+
+        return response()->json(['message' => 'Token 已撤销']);
     }
 }

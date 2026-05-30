@@ -48,4 +48,7 @@ Route::prefix('oauth')->group(function () {
 
     Route::post('/introspect', [App\Http\Controllers\Api\V1\TokenController::class, 'introspect'])
         ->name('oauth.introspect');
+
+    Route::post('/revoke', [App\Http\Controllers\Api\V1\TokenController::class, 'revoke'])
+        ->name('oauth.revoke');
 });

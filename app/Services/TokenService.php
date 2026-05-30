@@ -55,14 +55,32 @@ class TokenService
             $token = $this->config->parser()->parse($jwt);
             assert($token instanceof Plain);
 
-            $validator = $this->config->validator();
             $now = new \DateTimeImmutable();
-
-            if (!$token->isExpired($now)) {
-                return $token->claims()->all();
+            if ($token->isExpired($now)) {
+                return null;
             }
 
+            $claims = $token->claims()->all();
+            $jti = $claims['jti'] ?? null;
+            $sub = $claims['sub'] ?? null;
+
+            $blacklist = app(\App\Services\TokenBlacklistService::class);
+            if ($blacklist->isRevoked($jti, $sub ? (int) $sub : null)) {
+                return null;
+            }
+
+            return $claims;
+        } catch (\Exception $e) {
             return null;
+        }
+    }
+
+    public function getJtiFromToken(string $jwt): ?string
+    {
+        try {
+            $token = $this->config->parser()->parse($jwt);
+            assert($token instanceof Plain);
+            return $token->claims()->get('jti');
         } catch (\Exception $e) {
             return null;
         }
