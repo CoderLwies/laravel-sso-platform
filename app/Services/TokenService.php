@@ -34,9 +34,9 @@ class TokenService
 
         $tokenBuilder->issuedBy(config('app.url'))
             ->identifiedBy(Str::uuid()->toString())
-            ->issuedAt(now())
-            ->canOnlyBeUsedAfter(now())
-            ->expiresAt(now()->addHour());
+            ->issuedAt(now()->toDateTimeImmutable())
+            ->canOnlyBeUsedAfter(now()->toDateTimeImmutable())
+            ->expiresAt(now()->addHour()->toDateTimeImmutable());
 
         $reserved = ['iss', 'sub', 'aud', 'exp', 'nbf', 'iat', 'jti'];
         foreach ($claims as $key => $value) {
@@ -60,16 +60,27 @@ class TokenService
                 return null;
             }
 
-            $claims = $token->claims()->all();
-            $jti = $claims['jti'] ?? null;
-            $sub = $claims['sub'] ?? null;
+            $allClaims = $token->claims()->all();
+            $jti = $token->claims()->get('jti', null);
+            $sub = $token->claims()->get('sub', null);
 
             $blacklist = app(\App\Services\TokenBlacklistService::class);
             if ($blacklist->isRevoked($jti, $sub ? (int) $sub : null)) {
                 return null;
             }
 
-            return $claims;
+            // Merge standard claims with custom claims for complete picture
+            $standardClaims = [
+                'iss' => $token->claims()->get('iss', null),
+                'sub' => $token->claims()->get('sub', null),
+                'aud' => $token->claims()->get('aud', null),
+                'exp' => $token->claims()->get('exp', null),
+                'nbf' => $token->claims()->get('nbf', null),
+                'iat' => $token->claims()->get('iat', null),
+                'jti' => $token->claims()->get('jti', null),
+            ];
+
+            return array_merge($standardClaims, $allClaims);
         } catch (\Exception $e) {
             return null;
         }

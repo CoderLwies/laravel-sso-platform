@@ -20,7 +20,7 @@ class TokenBlacklistService
         Cache::put($key, now()->timestamp, now()->addHours(24));
     }
 
-    public function isRevoked(string $jti, ?int $userId = null): bool
+    public function isRevoked(?string $jti, ?int $userId = null): bool
     {
         if (Cache::has(self::CACHE_PREFIX . $jti)) {
             return true;

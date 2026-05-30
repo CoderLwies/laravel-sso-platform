@@ -30,8 +30,8 @@
         @foreach($clients as $client)
         <tr class="border-b hover:bg-gray-50">
             <td class="px-4 py-3">{{ $client->name }}</td>
-            <td class="px-4 py-3 text-sm font-mono">{{ $client->id }}</td>
-            <td class="px-4 py-3 text-sm text-gray-500">{{ $client->redirect }}</td>
+            <td class="px-4 py-3 text-sm font-mono">{{ substr($client->id, 0, 8) }}...</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}</td>
             <td class="px-4 py-3 text-sm text-gray-500">{{ $client->created_at->format('Y-m-d H:i') }}</td>
             <td class="px-4 py-3">
                 <a href="{{ route('admin.clients.show', $client) }}" class="text-blue-600 hover:underline text-sm">详情</a>

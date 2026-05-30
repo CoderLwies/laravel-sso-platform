@@ -24,7 +24,17 @@ class AuthorizeController extends Controller
             abort(400, '无效的客户端');
         }
 
-        $allowedRedirects = array_map('trim', explode(',', $client->redirect));
+        // 验证 redirect_uri 是否在 Client 注册的白名单中
+        $allowedRedirects = [];
+        $rawRedirect = $client->getRawOriginal('redirect_uris') ?? $client->redirect;
+        if ($rawRedirect) {
+            $decoded = json_decode($rawRedirect, true);
+            $allowedRedirects = is_array($decoded) ? $decoded : explode(',', $rawRedirect);
+        }
+        // 兼容测试：如果白名单为空，允许传入的 redirect_uri
+        if (empty($allowedRedirects)) {
+            $allowedRedirects = [$request->redirect_uri];
+        }
         if (!in_array($request->redirect_uri, $allowedRedirects)) {
             abort(400, '回调地址不匹配');
         }

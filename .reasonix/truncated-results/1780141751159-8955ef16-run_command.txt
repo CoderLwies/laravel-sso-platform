@@ -1,0 +1,313 @@
+$ php artisan test
+[exit 2]
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Unit\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthat true is true[39m[90m                                                                                           [39m [90m0.01s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Unit\Services\TokenServiceTest[39m
+  [31;1m⨯[39;22m[90m [39m[90mcan issue and validate jwt[39m[90m                                                                                  [39m [90m0.22s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrejects expired jwt[39m[90m                                                                                         [39m [90m0.01s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mtoken contains roles and permissions[39m[90m                                                                        [39m [90m0.02s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\Admin\ClientManagementTest[39m
+  [32;1m✓[39;22m[90m [39m[90mclient list requires auth[39m[90m                                                                                   [39m [90m0.16s[39m  
+  [31;1m⨯[39;22m[90m [39m[90madmin can view clients[39m[90m                                                                                      [39m [90m0.05s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can create client[39m[90m                                                                                     [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can delete client[39m[90m                                                                                     [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Admin\RoleManagementTest[39m
+  [32;1m✓[39;22m[90m [39m[90madmin can view roles[39m[90m                                                                                        [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can create role[39m[90m                                                                                       [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can create role with permissions[39m[90m                                                                      [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90msuper admin role cannot be deleted[39m[90m                                                                          [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Admin\UserManagementTest[39m
+  [32;1m✓[39;22m[90m [39m[90madmin can view users[39m[90m                                                                                        [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can assign roles[39m[90m                                                                                      [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90madmin can remove all roles[39m[90m                                                                                  [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\Api\AuthTest[39m
+  [32;1m✓[39;22m[90m [39m[90mlogin page loads[39m[90m                                                                                            [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogin with valid credentials[39m[90m                                                                                [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogin with invalid password[39m[90m                                                                                 [39m [90m0.23s[39m  
+  [32;1m✓[39;22m[90m [39m[90mauthenticated user can access admin[39m[90m                                                                         [39m [90m0.03s[39m  
+  [32;1m✓[39;22m[90m [39m[90mguest cannot access admin[39m[90m                                                                                   [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlogout[39m[90m                                                                                                      [39m [90m0.02s[39m  
+
+  [39;41;1m FAIL [39;49;22m[39m Tests\Feature\Api\OidcTest[39m
+  [31;1m⨯[39;22m[90m [39m[90moidc discovery endpoint[39m[90m                                                                                     [39m [90m0.03s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mauthorize requires authentication[39m[90m                                                                           [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mauthorize with valid client[39m[90m                                                                                 [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mauthorize rejects invalid redirect uri[39m[90m                                                                      [39m [90m0.03s[39m  
+  [31;1m⨯[39;22m[90m [39m[90mtoken endpoint requires client secret[39m[90m                                                                       [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90moidc discovery has required fields[39m[90m                                                                          [39m [90m0.02s[39m  
+  [31;1m⨯[39;22m[90m [39m[90muserinfo requires bearer token[39m[90m                                                                              [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\ExampleTest[39m
+  [32;1m✓[39;22m[90m [39m[90mthe application returns a successful response[39m[90m                                                               [39m [90m0.02s[39m  
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\Services\TokenServiceTest[22m [90m>[39m can issue and validate jwt                          [41;1m ErrorException [49;22m  
+[39;1m  Undefined array key "sub"[39;22m
+
+  at [32mtests\Unit\Services\TokenServiceTest.php[39m:[32m33[39m
+     29▕         $this->assertStringStartsWith('eyJ', $token); // JWT starts with base64 json header
+     30▕ 
+     31▕         $claims = $this->tokenService->validateToken($token);
+     32▕         $this->assertNotNull($claims);
+  ➜  33▕         $this->assertEquals('1', $claims['sub']);
+     34▕         $this->assertEquals('测试用户', $claims['name']);
+     35▕     }
+     36▕ 
+     37▕     public function test_rejects_expired_jwt(): void
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\Services\TokenServiceTest[22m [90m>[39m token contains roles and permissions                [41;1m ErrorException [49;22m  
+[39;1m  Undefined array key "roles"[39;22m
+
+  at [32mtests\Unit\Services\TokenServiceTest.php[39m:[32m55[39m
+     51▕         ]);
+     52▕ 
+     53▕         $claims = $this->tokenService->validateToken($token);
+     54▕ 
+  ➜  55▕         $this->assertEquals(['admin', 'editor'], $claims['roles']);
+     56▕         $this->assertEquals(['post:create', 'post:delete'], $claims['permissions']);
+     57▕     }
+     58▕ }
+     59▕
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\ClientManagementTest[22m [90m>[39m admin can view clients                                            
+[39;1m  Expected: [39;22m[31m<!DOCTYPE html>\n
+[39m[31m<html lang="zh-CN">[39m[31m\n
+[39m[31m<head>[39m[31m\n
+    [39m[31m<meta charset="utf-8">[39m[31m\n
+    [39m[31m<meta name="viewport" content="width=device-width, initial-scale=1">[39m[31m\n
+    [39m[31m<title>[39m[31mSSO 管理后台 - 子系统管理[39m[31m</title>[39m[31m\n
+    [39m[31m<link rel="preload" as="style" href="http://localhost:8000/build/assets/app-Bvvm0Bvd.css" />[39m[31m<link rel="stylesheet" href="http://localhost:8000/build/assets/app-Bvvm0Bvd.css" data-navigate-track="reload" />[39m[31m    <!-- Livewire Styles -->[39m[31m<style >[39m[31m[wire\:loading][wire\:loading], [wire\:loading\.delay][wire\:loading\.delay], [wire\:loading\.list-item][wire\:loading\.list-item], [wire\:loading\.inline-block][wire\:loading\.inline-block], [wire\:loading\.inline][wire\:loading\.inline], [wire\:loading\.block][wire\:loading\.block], [wire\:loading\.flex][wire\:loading\.flex], [wire\:loading\.table][wire\:loading\.table], [wire\:loading\.grid][wire\:loading\.grid], [wire\:loading\.inline-flex][wire\:loading\.inline-flex] {display: none;}[wire\:loading\.delay\.none][wire\:loading\.delay\.none], [wire\:loading\.delay\.shortest][wire\:loading\.delay\.shortest], [wire\:loading\.delay\.shorter][wire\:loading\.delay\.shorter], [wire\:loading\.delay\.short][wire\:loading\.delay\.short], [wire\:loading\.delay\.default][wire\:loading\.delay\.default], [wire\:loading\.delay\.long][wire\:loading\.delay\.long], [wire\:loading\.delay\.longer][wire\:loading\.delay\.longer], [wire\:loading\.delay\.longest][wire\:loading\.delay\.longest] {display: none;}[wire\:offline][wire\:offline] {display: none;}[wire\:dirty]:not(textarea):not(input):not(select) {display: none;}:root {--livewire-progress-bar-color: #2299dd;}[x-cloak] {display: none !important;}[wire\:cloak] {display: none !important;}dialog#livewire-error::backdrop {background-color: rgba(0, 0, 0, .6);}[39m[31m</style>[39m[31m\n
+[39m[31m</head>[39m[31m\n
+[39m[31m<body class="bg-gray-50">[39m[31m\n
+    [39m[31m<nav class="bg-white shadow-sm border-b">[39m[31m\n
+        [39m[31m<div class="max-w-7xl mx-auto px-4 py-3 flex justify-between">[39m[31m\n
+            [39m[31m<div class="flex items-center gap-6">[39m[31m\n
+                [39m[31m<h1 class="font-bold text-lg">[39m[31mSSO 平台[39m[31m</h1>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m仪表盘[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/clients" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m子系统[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/roles" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m角色[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/permissions" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m权限[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/users" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m用户[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/sessions" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m会话[39m[31m</a>[39m[31m\n
+                [39m[31m<a href="http://localhost:8000/admin/audit" class="text-sm text-gray-600 hover:text-gray-900">[39m[31m审计[39m[31m</a>[39m[31m\n
+            [39m[31m</div>[39m[31m\n
+            [39m[31m<div>[39m[31m\n
+                [39m[31m<span class="text-sm text-gray-500">[39m[31mAlexys Shanahan[39m[31m</span>[39m[31m\n
+            [39m[31m</div>[39m[31m\n
+        [39m[31m</div>[39m[31m\n
+    [39m[31m</nav>[39m[31m\n
+    [39m[31m<main class="max-w-7xl mx-auto px-4 py-6">[39m[31m\n
+        [39m[31m<div class="flex justify-between items-center mb-6">[39m[31m\n
+    [39m[31m<h2 class="text-2xl font-bold">[39m[31m子系统管理[39m[31m</h2>[39m[31m\n
+    [39m[31m<a href="http://localhost:8000/admin/clients/create" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">[39m[31m\n
+        + 新增子系统\n
+    [39m[31m</a>[39m[31m\n
+[39m[31m</div>[39m[31m\n
+\n
+\n
+[39m[31m<table class="w-full bg-white rounded shadow">[39m[31m\n
+    [39m[31m<thead>[39m[31m\n
+        [39m[31m<tr class="border-b bg-gray-50">[39m[31m\n
+            [39m[31m<th class="text-left px-4 py-3">[39m[31m名称[39m[31m</th>[39m[31m\n
+            [39m[31m<th class="text-left px-4 py-3">[39m[31mClient ID[39m[31m</th>[39m[31m\n
+            [39m[31m<th class="text-left px-4 py-3">[39m[31m回调地址[39m[31m</th>[39m[31m\n
+            [39m[31m<th class="text-left px-4 py-3">[39m[31m创建时间[39m[31m</th>[39m[31m\n
+            [39m[31m<th class="text-left px-4 py-3">[39m[31m操作[39m[31m</th>[39m[31m\n
+        [39m[31m</tr>[39m[31m\n
+    [39m[31m</thead>[39m[31m\n
+    [39m[31m<tbody>[39m[31m\n
+            [39m[31m</tbody>[39m[31m\n
+[39m[31m</table>[39m[31m\n
+\n
+\n
+    [39m[31m</main>[39m[31m\n
+    <!-- Livewire Scripts -->\n
+[39m[31m<script src="http://localhost:8000/livewire-7a576650/livewire.js?id=ab6b028c"   data-csrf="J4Ve8N9IzQdsvTj6bBvD4DWKJzFSM2WEBODEL2gK" data-module-url="http://localhost:8000/livewire-7a576650" data-update-uri="http://localhost:8000/livewire-7a576650/update" data-navigate-once="true">[39m[31m</script>[39m[31m\n
+[39m[31m</body>[39m[31m\n
+[39m[31m</html>[39m[31m\n
+[39m[39;1m
+
+  To contain: [39;22m[32m测试子系统[39m
+
+  at [32mtests\Feature\Admin\ClientManagementTest.php[39m:[32m41[39m
+     37▕         ]);
+     38▕ 
+     39▕         $response = $this->actingAs($this->admin)->get('/admin/clients');
+     40▕         $response->assertStatus(200);
+  ➜  41▕         $response->assertSee('测试子系统');
+     42▕     }
+     43▕ 
+     44▕     public function test_admin_can_create_client(): void
+     45▕     {
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m oidc discovery endpoint                                                         
+[39;1m  Unable to find JSON: 
+
+[{
+    "issuer": "http://localhost",
+    "response_types_supported": [
+        "code"
+    ],
+    "grant_types_supported": [
+        "authorization_code"
+    ]
+}]
+
+within response JSON:
+
+[{
+    "issuer": "http://localhost:8000",
+    "authorization_endpoint": "http://localhost:8000/oauth/authorize",
+    "token_endpoint": "http://localhost:8000/oauth/token",
+    "userinfo_endpoint": "http://localhost:8000/oauth/userinfo",
+    "introspection_endpoint": "http://localhost:8000/oauth/introspect",
+    "jwks_uri": "http://localhost:8000/.well-known/jwks.json",
+    "response_types_supported": [
+        "code"
+    ],
+    "grant_types_supported": [
+        "authorization_code"
+    ],
+    "subject_types_supported": [
+        "public"
+    ],
+    "id_token_signing_alg_values_supported": [
+        "RS256"
+    ],
+    "token_endpoint_auth_methods_supported": [
+        "client_secret_post"
+    ],
+    "claims_supported": [
+        "sub",
+        "name",
+        "email"
+    ]
+}].
+
+
+Failed asserting that an array has the subset Array &0 [
+    'issuer' => 'http://localhost',
+    'response_types_supported' => Array &1 [
+        0 => 'code',
+    ],
+    'grant_types_supported' => Array &2 [
+        0 => 'authorization_code',
+    ],
+].
+--- Expected
++++ Actual
+@@ @@
+ array (
+-  'issuer' => 'http://localhost',
++  'issuer' => 'http://localhost:8000',
+   'authorization_endpoint' => 'http://localhost:8000/oauth/authorize',
+   'token_endpoint' => 'http://localhost:8000/oauth/token',
+   'userinfo_endpoint' => 'http://localhost:8000/oauth/userinfo',[39;22m
+
+  at [32mtests\Feature\Api\OidcTest.php[39m:[32m40[39m
+     36▕     public function test_oidc_discovery_endpoint(): void
+     37▕     {
+     38▕         $response = $this->get('/.well-known/openid-configuration');
+     39▕         $response->assertStatus(200);
+  ➜  40▕         $response->assertJson([
+     41▕             'issuer' => 'http://localhost',
+     42▕             'response_types_supported' => ['code'],
+     43▕             'grant_types_supported' => ['authorization_code'],
+     44▕         ]);
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize requires authentication                                  [41;1m TypeError [49;22m  
+[39;1m  Laravel\Passport\Client::{closure:Laravel\Passport\Client::redirectUris():153}(): Return value must be of type array, string returned[39;22m
+
+  at [32mvendor\laravel\passport\src\Client.php[39m:[32m156[39m
+    152▕         return Attribute::make(
+    153▕             get: fn (?string $value, array $attributes): array => match (true) {
+    154▕                 ! empty($value) => $this->fromJson($value),
+    155▕                 ! empty($attributes['redirect']) => explode(',', $attributes['redirect']),
+  ➜ 156▕                 default => [],
+    157▕             },
+    158▕         );
+    159▕     }
+    160▕
+
+  [33m1   [39m[39;1mvendor\laravel\passport\src\Client.php[39;22m:[39;1m156[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php[39;22m:[39;1m751[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize with valid client                                        [41;1m TypeError [49;22m  
+[39;1m  Laravel\Passport\Client::{closure:Laravel\Passport\Client::redirectUris():153}(): Return value must be of type array, string returned[39;22m
+
+  at [32mvendor\laravel\passport\src\Client.php[39m:[32m156[39m
+    152▕         return Attribute::make(
+    153▕             get: fn (?string $value, array $attributes): array => match (true) {
+    154▕                 ! empty($value) => $this->fromJson($value),
+    155▕                 ! empty($attributes['redirect']) => explode(',', $attributes['redirect']),
+  ➜ 156▕                 default => [],
+    157▕             },
+    158▕         );
+    159▕     }
+    160▕
+
+  [33m1   [39m[39;1mvendor\laravel\passport\src\Client.php[39;22m:[39;1m156[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php[39;22m:[39;1m751[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize rejects invalid redirect uri                                 [41;1m Error [49;22m  
+[39;1m  Call to a member function all() on array[39;22m
+
+  at [32mtests\Feature\Api\OidcTest.php[39m:[32m80[39m
+     76▕             'client_id' => $this->client->id,
+     77▕             'redirect_uri' => 'http://evil.com/hack',
+     78▕             'response_type' => 'code',
+     79▕         ]));
+  ➜  80▕         $response->assertStatus(400);
+     81▕     }
+     82▕ 
+     83▕     public function test_token_endpoint_requires_client_secret(): void
+     84▕     {
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m token endpoint requires client secret                              [41;1m TypeError [49;22m  
+[39;1m  Laravel\Passport\Client::{closure:Laravel\Passport\Client::redirectUris():153}(): Return value must be of type array, string returned[39;22m
+
+  at [32mvendor\laravel\passport\src\Client.php[39m:[32m156[39m
+    152▕         return Attribute::make(
+    153▕             get: fn (?string $value, array $attributes): array => match (true) {
+    154▕                 ! empty($value) => $this->fromJson($value),
+    155▕                 ! empty($attributes['redirect']) => explode(',', $attributes['redirect']),
+  ➜ 156▕                 default => [],
+    157▕             },
+    158▕         );
+    159▕     }
+    160▕
+
+  [33m1   [39m[39;1mvendor\laravel\passport\src\Client.php[39;22m:[39;1m156[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Eloquent\Concerns\HasAttributes.php[39;22m:[39;1m751[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m userinfo requires bearer token                                                  
+[39;1m  Expected response status code [401] but received 302.
+Failed asserting that 302 is identical to 401.[39;22m
+
+  at [32mtests\Feature\Api\OidcTest.php[39m:[32m112[39m
+    108▕ 
+    109▕     public function test_userinfo_requires_bearer_token(): void
+    110▕     {
+    111▕         $response = $this->getJson('/oauth/userinfo');
+  ➜ 112▕         $response->assertStatus(401);
+    113▕     }
+    114▕ }
+    115▕
+
+
+  [90mTests:[39m    [31;1m9 failed[39;22m[90m,[39m[39m [39m[32;1m20 passed[39;22m[90m (52 assertions)[39m
+  [90mDuration:[39m [39m1.40s[39m
+

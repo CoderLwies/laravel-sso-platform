@@ -26,7 +26,7 @@
         </div>
         <div>
             <label class="block text-sm text-gray-500 mb-1">回调地址 (Redirect URI)</label>
-            <code class="bg-gray-100 px-3 py-2 rounded block font-mono text-sm">{{ $client->redirect }}</code>
+            <code class="bg-gray-100 px-3 py-2 rounded block font-mono text-sm">{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}</code>
         </div>
     </div>
 

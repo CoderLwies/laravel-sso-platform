@@ -5,16 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreClientRequest;
 use Laravel\Passport\Client;
+use App\Models\User;
 use Illuminate\Support\Str;
 
 class ClientController extends Controller
 {
     public function index()
     {
-        $clients = Client::where('password_client', 0)
-            ->where('personal_access_client', 0)
-            ->orderBy('created_at', 'desc')
-            ->paginate(15);
+        $clients = Client::orderBy('created_at', 'desc')->paginate(15);
         return view('admin.clients.index', compact('clients'));
     }
 
@@ -25,14 +23,14 @@ class ClientController extends Controller
 
     public function store(StoreClientRequest $request)
     {
-        $client = Client::create([
-            'user_id' => auth()->id(),
+        $client = Client::forceCreate([
+            'id' => Str::uuid(),
+            'owner_type' => User::class,
+            'owner_id' => auth()->id(),
             'name' => $request->name,
             'secret' => Str::random(40),
-            'provider' => null,
-            'redirect' => $request->redirect_uri,
-            'personal_access_client' => false,
-            'password_client' => false,
+            'redirect_uris' => json_encode([$request->redirect_uri]),
+            'grant_types' => json_encode(['authorization_code']),
             'revoked' => false,
         ]);
 

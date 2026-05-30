@@ -1,0 +1,412 @@
+$ php artisan test --parallel --processes=4 2>&1 || php artisan test
+[exit 2]
+
+  [31;1m⨯[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[90;1m.[39;22m[90;1m.[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m[31;1m⨯[39;22m
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\Services\TokenServiceTest[22m [90m>[39m can issue and validate jwt                               [41;1m TypeError [49;22m  
+[39;1m  Lcobucci\JWT\Token\Builder::issuedAt(): Argument #1 ($issuedAt) must be of type DateTimeImmutable, Illuminate\Support\Carbon given, called in D:\web\laravel-sso-platform\app\Services\TokenService.php on line 37[39;22m
+
+  at [32mvendor\lcobucci\jwt\src\Token\Builder.php[39m:[32m72[39m
+     68▕     /**
+     69▕      * @inheritDoc
+     70▕      * @pure
+     71▕      */
+  ➜  72▕     public function issuedAt(DateTimeImmutable $issuedAt): BuilderInterface
+     73▕     {
+     74▕         return $this->setClaim(RegisteredClaims::ISSUED_AT, $issuedAt);
+     75▕     }
+     76▕
+
+  [33m1   [39m[39;1mvendor\lcobucci\jwt\src\Token\Builder.php[39;22m:[39;1m72[39;22m
+  [33m2   [39m[39;1mapp\Services\TokenService.php[39;22m:[39;1m37[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Unit\Services\TokenServiceTest[22m [90m>[39m token contains roles and permissions                     [41;1m TypeError [49;22m  
+[39;1m  Lcobucci\JWT\Token\Builder::issuedAt(): Argument #1 ($issuedAt) must be of type DateTimeImmutable, Illuminate\Support\Carbon given, called in D:\web\laravel-sso-platform\app\Services\TokenService.php on line 37[39;22m
+
+  at [32mvendor\lcobucci\jwt\src\Token\Builder.php[39m:[32m72[39m
+     68▕     /**
+     69▕      * @inheritDoc
+     70▕      * @pure
+     71▕      */
+  ➜  72▕     public function issuedAt(DateTimeImmutable $issuedAt): BuilderInterface
+     73▕     {
+     74▕         return $this->setClaim(RegisteredClaims::ISSUED_AT, $issuedAt);
+     75▕     }
+     76▕
+
+  [33m1   [39m[39;1mvendor\lcobucci\jwt\src\Token\Builder.php[39;22m:[39;1m72[39;22m
+  [33m2   [39m[39;1mapp\Services\TokenService.php[39;22m:[39;1m37[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m login page loads                                              [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Leonora Keeling, providenci36@example.net, 2026-05-30 11:47:53, $2y$04$bFf93qeOULXNrw0EuaSPv.qcyn06W0pM0f22AMJeBDbjKMsCRim16, CjcDtxJIqU, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m login with valid credentials                                  [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Lottie Price, gerson46@example.org, 2026-05-30 11:47:53, $2y$04$Yxlzbbtxi0DZ3lhj9eXnpuf9SqOIwfCIdjzN7CgItv1lpaY5hpLbS, B6QzwTKkTY, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m login with invalid password                                   [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Ms. Laurence Bosco PhD, kerluke.gloria@example.com, 2026-05-30 11:47:53, $2y$04$Jc/4zEscGdE/srPklLkFrOmp0U34Vczeabes08iKbqzw3I8BYlHRW, 7IoGkDerQX, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m authenticated user can access admin                           [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Claude Howe III, everette.casper@example.org, 2026-05-30 11:47:53, $2y$04$MgpFYWPFFKnWAU.iH92tpOpmBCCJuKWm/KFI/11hWmus2uJ5..diG, jjyQKCTngF, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m guest cannot access admin                                     [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Alysha Nolan, tom.hill@example.com, 2026-05-30 11:47:53, $2y$04$T5gRfQDOrPhCT6WZ8g1pLO7ZK7dUiMUa/8Tx0iOkKjqTL70aBFS8S, 617XgrwrcI, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\AuthTest[22m [90m>[39m logout                                                        [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Mustafa Windler, elizabeth.little@example.org, 2026-05-30 11:47:53, $2y$04$WxK75TWsvaJNOReUNsAGlOU7RW2hzekQM.dm4gVIik7zt0yMTA7Le, urq9YCVzUg, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\ClientManagementTest[22m [90m>[39m client list requires auth                       [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Prof. Arturo Dach, carmella.rosenbaum@example.com, 2026-05-30 11:47:53, $2y$04$zMcZPT/L8.ioQBxAK1neAeF8WYjitDu3PsMavVMEl9xWFfpic03HK, qWccOLEDIO, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\ClientManagementTest[22m [90m>[39m admin can view clients                          [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Octavia Zulauf, femard@example.net, 2026-05-30 11:47:53, $2y$04$zMcZPT/L8.ioQBxAK1neAeF8WYjitDu3PsMavVMEl9xWFfpic03HK, s9zI3B0DF1, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\ClientManagementTest[22m [90m>[39m admin can create client                         [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Chance Sauer, thompson.alfonso@example.net, 2026-05-30 11:47:53, $2y$04$zMcZPT/L8.ioQBxAK1neAeF8WYjitDu3PsMavVMEl9xWFfpic03HK, l9CHSkbbec, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\ClientManagementTest[22m [90m>[39m admin can delete client                         [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Anika Considine, noe76@example.com, 2026-05-30 11:47:53, $2y$04$zMcZPT/L8.ioQBxAK1neAeF8WYjitDu3PsMavVMEl9xWFfpic03HK, Q4MRhljXbx, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m oidc discovery endpoint                                       [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Kellie Goldner, yreichert@example.net, 2026-05-30 11:47:53, $2y$04$ALdnPiO1O/SvEDd9PZ8kIOrqJBTYVIJr4Rig8IjUET.oTk7lhc.G2, hJC8vTE4A1, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize requires authentication                             [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Kiera Shanahan, pfeffer.alford@example.net, 2026-05-30 11:47:53, $2y$04$er/Tm5nAv5CQM7mW8cDRoefaA282iIG5Nhz8gxOrmGti8BkzrBoCa, hONBelujj1, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize with valid client                                   [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Alexys Waelchi, harry.walter@example.net, 2026-05-30 11:47:53, $2y$04$D4jT4uPyBQY1dEzo0Wzfd.SxcgebBoOmN5Q8OuF3qWO9sd/idP2kq, IclrW55fsJ, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m authorize rejects invalid redirect uri                        [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Marilyne Willms, ewald.okon@example.net, 2026-05-30 11:47:53, $2y$04$8x3quJkLJKtgXmm7uX3ny.97fcRjHb8rKiQjRRktz7rH/Zjnnm3BO, ViitKKrw6p, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m token endpoint requires client secret                         [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Miss Isabelle Feeney, maria.vonrueden@example.org, 2026-05-30 11:47:53, $2y$04$x2keKe7asipGqTyUNDnTJe5ARmRcDHujLqPxY9xXR4C6nn1kEfF.G, s0nvt9haSy, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m oidc discovery has required fields                            [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Prof. Kennith Koepp PhD, cristopher.lesch@example.org, 2026-05-30 11:47:53, $2y$04$.OM/hW1Hk2dVntGu9Yjg2eKPxTDxABKr77ouwZx0LtWkfC0YWala., qbTeahbxZz, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Api\OidcTest[22m [90m>[39m userinfo requires bearer token                                [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Mr. Willis Spencer, pdonnelly@example.net, 2026-05-30 11:47:53, $2y$04$zwH60KMwnm.YvqvIbXM.Ru1bmZMSP62hA0KRzLCxtxJ.0N37F9NNm, tIptryfpCu, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\RoleManagementTest[22m [90m>[39m admin can view roles                              [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Prof. Jeffry Dibbert DDS, catherine.herzog@example.com, 2026-05-30 11:47:53, $2y$04$LTZeVufUH/Qtim5ij4Mvb.qDV3yXO3CnqrWCto0LTajvH56iCz.66, sM6d2NaX4n, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\RoleManagementTest[22m [90m>[39m admin can create role                             [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Miss Henriette McGlynn, lemke.reginald@example.org, 2026-05-30 11:47:53, $2y$04$LTZeVufUH/Qtim5ij4Mvb.qDV3yXO3CnqrWCto0LTajvH56iCz.66, 19DsZ0kJxs, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\RoleManagementTest[22m [90m>[39m admin can create role with permissions            [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Eldridge Murphy, flatley.joana@example.net, 2026-05-30 11:47:53, $2y$04$LTZeVufUH/Qtim5ij4Mvb.qDV3yXO3CnqrWCto0LTajvH56iCz.66, 3cuHuYxxTh, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query);
+    582▕ 
+    583▕             $this->bindValues($statement, $this->prepareBindings($bindings));
+    584▕ 
+    585▕             $this->recordsHaveBeenModified();
+
+  [33m1   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m581[39;22m
+  [33m2   [39m[39;1mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39;22m:[39;1m830[39;22m
+
+  [31m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[39m  
+  [41;1m FAILED [49;22m [1mTests\Feature\Admin\RoleManagementTest[22m [90m>[39m super admin role cannot be deleted                [41;1m QueryException [49;22m  
+[39;1m  SQLSTATE[HY000]: General error: 1 no such table: users (Connection: sqlite, Database: :memory:, SQL: insert into "users" ("name", "email", "email_verified_at", "password", "remember_token", "updated_at", "created_at") values (Prof. Neoma Powlowski IV, charlie23@example.net, 2026-05-30 11:47:53, $2y$04$LTZeVufUH/Qtim5ij4Mvb.qDV3yXO3CnqrWCto0LTajvH56iCz.66, lPF2rLRLQf, 2026-05-30 11:47:53, 2026-05-30 11:47:53))[39;22m
+
+  at [32mvendor\laravel\framework\src\Illuminate\Database\Connection.php[39m:[32m581[39m
+    577▕             if ($this->pretending()) {
+    578▕                 return true;
+    579▕             }
+    580▕ 
+  ➜ 581▕             $statement = $this->getPdo()->prepare($query
+
+[… truncated 44281 chars …]

@@ -8,7 +8,7 @@
 <div class="grid grid-cols-4 gap-6 mb-8">
     <div class="bg-white rounded shadow p-6">
         <p class="text-gray-500 text-sm">已注册子系统</p>
-        <p class="text-3xl font-bold">{{ \Laravel\Passport\Client::where('password_client', 0)->where('personal_access_client', 0)->count() }}</p>
+        <p class="text-3xl font-bold">{{ \Laravel\Passport\Client::count() }}</p>
     </div>
     <div class="bg-white rounded shadow p-6">
         <p class="text-gray-500 text-sm">注册用户</p>
