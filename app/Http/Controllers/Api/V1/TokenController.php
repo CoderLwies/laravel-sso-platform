@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\Api\V1;
+
+use App\Http\Controllers\Controller;
+use App\Services\TokenService;
+use Illuminate\Http\Request;
+use Laravel\Passport\Client;
+use App\Models\User;
+
+class TokenController extends Controller
+{
+    public function __construct(
+        private TokenService $tokenService
+    ) {}
+
+    public function issue(Request $request)
+    {
+        $request->validate([
+            'grant_type' => 'required|in:authorization_code',
+            'client_id' => 'required|string',
+            'client_secret' => 'required|string',
+            'code' => 'required|string',
+            'redirect_uri' => 'required|url',
+        ]);
+
+        $client = Client::find($request->client_id);
+        if (!$client || $client->secret !== $request->client_secret) {
+            return response()->json(['error' => 'invalid_client'], 401);
+        }
+
+        $authCodeKey = 'oauth_auth_code_' . $request->code;
+        $authCodeData = session($authCodeKey);
+
+        if (!$authCodeData) {
+            return response()->json(['error' => 'invalid_grant'], 400);
+        }
+
+        session()->forget($authCodeKey);
+
+        if ($authCodeData['redirect_uri'] !== $request->redirect_uri) {
+            return response()->json(['error' => 'invalid_grant'], 400);
+        }
+
+        // 授权码 5 分钟过期
+        if (now()->diffInMinutes($authCodeData['created_at']) > 5) {
+            return response()->json(['error' => 'expired_grant'], 400);
+        }
+
+        $user = User::find($authCodeData['user_id']);
+        if (!$user) {
+            return response()->json(['error' => 'invalid_user'], 400);
+        }
+
+        $accessToken = $this->tokenService->issueAccessToken([
+            'sub' => (string) $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'client_id' => $request->client_id,
+        ]);
+
+        $refreshToken = bin2hex(random_bytes(32));
+
+        return response()->json([
+            'access_token' => $accessToken,
+            'refresh_token' => $refreshToken,
+            'token_type' => 'Bearer',
+            'expires_in' => 3600,
+        ]);
+    }
+
+    public function introspect(Request $request)
+    {
+        $request->validate([
+            'token' => 'required|string',
+        ]);
+
+        $claims = $this->tokenService->validateToken($request->token);
+
+        return response()->json([
+            'active' => $claims !== null,
+            'sub' => $claims['sub'] ?? null,
+            'client_id' => $claims['client_id'] ?? null,
+        ]);
+    }
+}
