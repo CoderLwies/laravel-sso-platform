@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\PermissionController;
+use App\Http\Controllers\Admin\UserController;
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
@@ -9,4 +12,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     })->name('dashboard');
 
     Route::resource('clients', ClientController::class)->names('clients');
+    Route::resource('roles', RoleController::class)->names('roles');
+    Route::resource('permissions', PermissionController::class)->names('permissions')->only(['index', 'store', 'destroy']);
+    Route::resource('users', UserController::class)->names('users')->only(['index', 'show']);
+    Route::post('users/{user}/roles', [UserController::class, 'assignRoles'])->name('users.assign-roles');
 });

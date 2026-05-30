@@ -14,6 +14,9 @@
                 <h1 class="font-bold text-lg">SSO 平台</h1>
                 <a href="{{ route('admin.dashboard') }}" class="text-sm text-gray-600 hover:text-gray-900">仪表盘</a>
                 <a href="{{ route('admin.clients.index') }}" class="text-sm text-gray-600 hover:text-gray-900">子系统</a>
+                <a href="{{ route('admin.roles.index') }}" class="text-sm text-gray-600 hover:text-gray-900">角色</a>
+                <a href="{{ route('admin.permissions.index') }}" class="text-sm text-gray-600 hover:text-gray-900">权限</a>
+                <a href="{{ route('admin.users.index') }}" class="text-sm text-gray-600 hover:text-gray-900">用户</a>
             </div>
             <div>
                 <span class="text-sm text-gray-500">{{ auth()->user()->name ?? '' }}</span>
