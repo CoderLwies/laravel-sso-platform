@@ -3,36 +3,42 @@
 @section('title', '新增用户')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.users.index') }}" class="text-blue-600 hover:underline">&larr; 返回用户列表</a>
-</div>
+<flux:breadcrumbs class="mb-6">
+    <flux:breadcrumbs.item href="{{ route('admin.users.index') }}">用户管理</flux:breadcrumbs.item>
+    <flux:breadcrumbs.item>新增用户</flux:breadcrumbs.item>
+</flux:breadcrumbs>
 
-<div class="bg-white rounded shadow p-6 max-w-lg">
-    <h2 class="text-2xl font-bold mb-4">新增用户</h2>
+<flux:card class="max-w-lg p-6" x-data="{ submitting: false }">
+    <flux:heading size="lg" class="mb-4">新增用户</flux:heading>
 
-    <form action="{{ route('admin.users.store') }}" method="POST">
+    <form action="{{ route('admin.users.store') }}" method="POST" x-on:submit="submitting = true">
         @csrf
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">姓名</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" value="{{ old('name') }}" required>
-            @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        <flux:field class="mb-4">
+            <flux:label>姓名</flux:label>
+            <flux:input type="text" name="name" value="{{ old('name') }}" required />
+            <flux:error name="name" />
+        </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">邮箱</label>
-            <input type="email" name="email" class="w-full border rounded px-3 py-2" value="{{ old('email') }}" required>
-            @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        <flux:field class="mb-4">
+            <flux:label>邮箱</flux:label>
+            <flux:input type="email" name="email" value="{{ old('email') }}" required />
+            <flux:error name="email" />
+        </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">密码</label>
-            <input type="password" name="password" class="w-full border rounded px-3 py-2" required>
-            <p class="text-xs text-gray-400 mt-1">至少 8 位，包含大小写字母和数字</p>
-            @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        <flux:field class="mb-6">
+            <flux:label>密码</flux:label>
+            <flux:input type="password" name="password" required />
+            <flux:error name="password" />
+            <flux:text size="sm" variant="subtle">至少 8 位，包含大小写字母和数字</flux:text>
+        </flux:field>
 
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">创建用户</button>
+        <flux:button type="submit" variant="primary" x-bind:disabled="submitting">
+            <span x-show="!submitting">创建用户</span>
+            <span x-show="submitting" class="flex items-center gap-2">
+                <flux:icon name="arrow-path" class="animate-spin" /> 创建中...
+            </span>
+        </flux:button>
     </form>
-</div>
+</flux:card>
 @endsection

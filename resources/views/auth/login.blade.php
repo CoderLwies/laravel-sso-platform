@@ -5,34 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>SSO 统一登录</title>
     @vite('resources/css/app.css')
+    @fluxAppearance
 </head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center">
-    <div class="bg-white p-8 rounded-lg shadow-md w-full max-w-sm">
-        <h1 class="text-2xl font-bold text-center mb-6">SSO 统一登录</h1>
-
-        @if($errors->any())
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                {{ $errors->first() }}
-            </div>
-        @endif
-
-        <form action="{{ route('login') }}" method="POST">
-            @csrf
-
-            <div class="mb-4">
-                <label class="block text-sm font-medium mb-1">邮箱</label>
-                <input type="email" name="email" class="w-full border rounded px-3 py-2" value="{{ old('email') }}" required autofocus>
+<body class="bg-zinc-50 dark:bg-zinc-950 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-sm">
+        <flux:card class="p-6">
+            <div class="text-center mb-6">
+                <flux:heading size="xl">SSO 统一登录</flux:heading>
+                <flux:text class="mt-1" variant="subtle">请使用您的账号登录</flux:text>
             </div>
 
-            <div class="mb-4">
-                <label class="block text-sm font-medium mb-1">密码</label>
-                <input type="password" name="password" class="w-full border rounded px-3 py-2" required>
-            </div>
+            @if($errors->any())
+                <flux:callout icon="exclamation-triangle" color="red" class="mb-4">
+                    {{ $errors->first() }}
+                </flux:callout>
+            @endif
 
-            <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 font-medium">
-                登 录
-            </button>
-        </form>
+            <form action="{{ route('login') }}" method="POST">
+                @csrf
+
+                <flux:field class="mb-4">
+                    <flux:label>邮箱</flux:label>
+                    <flux:input type="email" name="email" value="{{ old('email') }}" required autofocus />
+                </flux:field>
+
+                <flux:field class="mb-6">
+                    <flux:label>密码</flux:label>
+                    <flux:input type="password" name="password" required />
+                </flux:field>
+
+                <flux:button type="submit" variant="primary" class="w-full">
+                    登 录
+                </flux:button>
+            </form>
+        </flux:card>
     </div>
+    @fluxScripts
 </body>
 </html>

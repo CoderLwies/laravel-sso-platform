@@ -3,50 +3,55 @@
 @section('title', '新增角色')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.roles.index') }}" class="text-blue-600 hover:underline">&larr; 返回角色列表</a>
-</div>
+<flux:breadcrumbs class="mb-6">
+    <flux:breadcrumbs.item href="{{ route('admin.roles.index') }}">角色管理</flux:breadcrumbs.item>
+    <flux:breadcrumbs.item>新增角色</flux:breadcrumbs.item>
+</flux:breadcrumbs>
 
-<div class="bg-white rounded shadow p-6">
-    <h2 class="text-2xl font-bold mb-4">新增角色</h2>
+<flux:card class="p-6" x-data="{ submitting: false }">
+    <flux:heading size="lg" class="mb-4">新增角色</flux:heading>
 
-    <form action="{{ route('admin.roles.store') }}" method="POST">
+    <form action="{{ route('admin.roles.store') }}" method="POST" x-on:submit="submitting = true">
         @csrf
 
-        <div class="mb-4 max-w-md">
-            <label class="block text-sm font-medium mb-1">角色名称</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" placeholder="例如：订单审核员" value="{{ old('name') }}">
-            @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        <flux:field class="mb-6 max-w-md">
+            <flux:label>角色名称</flux:label>
+            <flux:input type="text" name="name" placeholder="例如：订单审核员" value="{{ old('name') }}" />
+            <flux:error name="name" />
+        </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-2">权限（按子系统分组）</label>
+        <div class="mb-6">
+            <flux:heading size="sm" class="mb-3">权限（按子系统分组）</flux:heading>
             @if($permissions->isEmpty())
-                <p class="text-gray-400 text-sm">暂无权限点，请先在「权限管理」中创建</p>
+                <flux:text variant="subtle">暂无权限点，请先在「权限管理」中创建</flux:text>
             @else
                 @php $grouped = $permissions->groupBy(function($p) { return $p->subsystem ?? '__通用__'; }); @endphp
                 @foreach($grouped as $subsystem => $perms)
-                <div class="mb-4 border rounded">
-                    <div class="px-3 py-2 bg-gray-50 border-b font-medium text-sm">
-                        @if($subsystem === '__通用__') 📦 通用权限
-                        @else 📂 {{ $subsystem }}
-                        @endif
-                        <span class="text-xs text-gray-400 font-normal ml-1">({{ $perms->count() }})</span>
+                <flux:card class="mb-4" variant="outline">
+                    <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-700">
+                        <flux:text size="sm" class="font-medium">
+                            @if($subsystem === '__通用__') 通用权限
+                            @else {{ $subsystem }}
+                            @endif
+                            <flux:text size="xs" variant="subtle">({{ $perms->count() }})</flux:text>
+                        </flux:text>
                     </div>
-                    <div class="p-3 grid grid-cols-3 gap-2">
+                    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                         @foreach($perms as $perm)
-                        <label class="flex items-center gap-2 text-sm">
-                            <input type="checkbox" name="permissions[]" value="{{ $perm->id }}">
-                            <code class="text-xs">{{ $perm->name }}</code>
-                        </label>
+                        <flux:checkbox :label="$perm->name" name="permissions[]" value="{{ $perm->id }}" />
                         @endforeach
                     </div>
-                </div>
+                </flux:card>
                 @endforeach
             @endif
         </div>
 
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">创建角色</button>
+        <flux:button type="submit" variant="primary" x-bind:disabled="submitting">
+            <span x-show="!submitting">创建角色</span>
+            <span x-show="submitting" class="flex items-center gap-2">
+                <flux:icon name="arrow-path" class="animate-spin" /> 创建中...
+            </span>
+        </flux:button>
     </form>
-</div>
+</flux:card>
 @endsection

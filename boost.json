@@ -13,7 +13,9 @@
     "skills": [
         "laravel-best-practices",
         "passport-development",
+        "fluxui-development",
         "livewire-development",
-        "pest-testing"
+        "pest-testing",
+        "tailwindcss-development"
     ]
 }

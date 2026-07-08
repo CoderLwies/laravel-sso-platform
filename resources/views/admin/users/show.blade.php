@@ -3,72 +3,91 @@
 @section('title', '用户详情')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.users.index') }}" class="text-blue-600 hover:underline">&larr; 返回用户列表</a>
-</div>
+<div x-data="{ saving: false, deleting: false }">
+    <flux:breadcrumbs class="mb-6">
+        <flux:breadcrumbs.item href="{{ route('admin.users.index') }}">用户管理</flux:breadcrumbs.item>
+        <flux:breadcrumbs.item>{{ $user->name }}</flux:breadcrumbs.item>
+    </flux:breadcrumbs>
 
-@if(session('success'))
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
-@endif
-@if($errors->any())
-    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">{{ $errors->first() }}</div>
-@endif
+    @if($errors->any())
+        <flux:callout icon="exclamation-triangle" color="red" class="mb-4">{{ $errors->first() }}</flux:callout>
+    @endif
 
-<div class="bg-white rounded shadow p-6">
-    <div class="flex justify-between items-start mb-6">
-        <div>
-            <h2 class="text-2xl font-bold">{{ $user->name }}</h2>
-            <p class="text-gray-500">{{ $user->email }}</p>
-            <p class="text-xs text-gray-400 mt-1">
-                创建于 {{ $user->created_at->format('Y-m-d H:i') }}
-                · 最后登录 {{ $user->last_login_at?->diffForHumans() ?? '从未登录' }}
-            </p>
-        </div>
-        <div class="flex gap-2">
-            <a href="{{ route('admin.users.edit', $user) }}" class="bg-green-600 text-white px-3 py-1.5 rounded text-sm hover:bg-green-700">编辑资料</a>
-            @if($user->id !== auth()->id())
-            <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline"
-                  onsubmit="return confirm('确定删除用户「{{ $user->name }}」？此操作不可恢复。')">
-                @csrf @method('DELETE')
-                <button class="bg-red-600 text-white px-3 py-1.5 rounded text-sm hover:bg-red-700">删除用户</button>
-            </form>
-            @endif
-        </div>
-    </div>
-
-    <h3 class="font-semibold mb-3 border-t pt-4">角色分配</h3>
-
-    <form action="{{ route('admin.users.assign-roles', $user) }}" method="POST">
-        @csrf
-
-        <div class="space-y-2 mb-4">
-            @foreach($roles as $role)
-            <label class="flex items-center gap-2">
-                <input type="checkbox" name="roles[]" value="{{ $role->id }}"
-                    {{ in_array($role->id, $userRoles) ? 'checked' : '' }}>
-                <span>{{ $role->name }}</span>
-                @if($role->name === 'super-admin')
-                    <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">系统</span>
+    <flux:card class="p-6">
+        <div class="flex justify-between items-start mb-6">
+            <div>
+                <flux:heading size="lg">{{ $user->name }}</flux:heading>
+                <flux:text variant="subtle">{{ $user->email }}</flux:text>
+                <flux:text size="sm" variant="subtle" class="mt-1 block">
+                    创建于 {{ $user->created_at->format('Y-m-d H:i') }} · 最后登录 {{ $user->last_login_at?->diffForHumans() ?? '从未登录' }}
+                </flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:button href="{{ route('admin.users.edit', $user) }}" size="sm" variant="filled">编辑资料</flux:button>
+                @if($user->id !== auth()->id())
+                <flux:button size="sm" variant="danger" x-on:click="$flux.modal('delete-user').show()">删除用户</flux:button>
                 @endif
-            </label>
-            @endforeach
+            </div>
         </div>
 
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">保存角色分配</button>
-    </form>
+        <flux:separator class="my-4" />
 
-    <div class="mt-6 border-t pt-4">
-        <h3 class="font-semibold mb-2">权限摘要</h3>
+        <flux:heading size="sm" class="mb-3">角色分配</flux:heading>
+
+        <form action="{{ route('admin.users.assign-roles', $user) }}" method="POST" x-on:submit="saving = true">
+            @csrf
+
+            <div class="space-y-2 mb-4">
+                @foreach($roles as $role)
+                <flux:checkbox :label="$role->name" name="roles[]" value="{{ $role->id }}"
+                    :checked="in_array($role->id, $userRoles)" />
+                @endforeach
+            </div>
+
+            <flux:button type="submit" variant="primary" x-bind:disabled="saving">
+                <span x-show="!saving">保存角色分配</span>
+                <span x-show="saving" class="flex items-center gap-2">
+                    <flux:icon name="arrow-path" class="animate-spin" /> 保存中...
+                </span>
+            </flux:button>
+        </form>
+
+        <flux:separator class="my-6" />
+
+        <flux:heading size="sm" class="mb-3">权限摘要</flux:heading>
         @php $allPerms = $user->getAllPermissions(); @endphp
         @if($allPerms->isEmpty())
-            <p class="text-sm text-gray-400">该用户暂无直接权限（继承自角色）</p>
+            <flux:text variant="subtle" size="sm">该用户暂无直接权限（继承自角色）</flux:text>
         @else
             <div class="flex flex-wrap gap-1">
                 @foreach($allPerms as $perm)
-                    <span class="text-xs bg-gray-100 text-gray-700 px-2 py-0.5 rounded font-mono">{{ $perm->name }}</span>
+                    <flux:badge size="sm" color="zinc">{{ $perm->name }}</flux:badge>
                 @endforeach
             </div>
         @endif
-    </div>
+    </flux:card>
+
+    <flux:modal name="delete-user" class="min-w-[22rem]">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">删除用户？</flux:heading>
+                <flux:text class="mt-2">确定要删除用户「{{ $user->name }}」吗？此操作不可恢复。</flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">取消</flux:button>
+                </flux:modal.close>
+                <flux:button variant="danger" x-on:click="deleting = true; document.getElementById('delete-user-form').submit();" x-bind:disabled="deleting">
+                    <span x-show="!deleting">删除用户</span>
+                    <span x-show="deleting" class="flex items-center gap-2">
+                        <flux:icon name="arrow-path" class="animate-spin" /> 删除中...
+                    </span>
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    <form id="delete-user-form" action="{{ route('admin.users.destroy', $user) }}" method="POST" class="hidden">@csrf @method('DELETE')</form>
 </div>
 @endsection

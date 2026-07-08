@@ -3,47 +3,80 @@
 @section('title', '角色管理')
 
 @section('content')
-<div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold">角色管理</h2>
-    <a href="{{ route('admin.roles.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">+ 新增角色</a>
+<div x-data="{ search: '', deleteId: null, deleteName: '', deleting: false }">
+    <div class="flex justify-between items-center mb-6">
+        <flux:heading size="xl">角色管理</flux:heading>
+        <div class="flex items-center gap-3">
+            <flux:input icon="magnifying-glass" placeholder="搜索角色..." x-model="search" class="w-64" />
+            <flux:button href="{{ route('admin.roles.create') }}" variant="primary" icon-trailing="plus">新增角色</flux:button>
+        </div>
+    </div>
+
+    <flux:card>
+        <flux:table>
+            <flux:table.columns>
+                <flux:table.column>角色名称</flux:table.column>
+                <flux:table.column>权限数</flux:table.column>
+                <flux:table.column>创建时间</flux:table.column>
+                <flux:table.column>操作</flux:table.column>
+            </flux:table.columns>
+            <flux:table.rows>
+                @foreach($roles as $role)
+                <flux:table.row x-data="{ item: '{{ strtolower($role->name) }}' }" x-show="!search || item.includes(search.toLowerCase())">
+                    <flux:table.cell>
+                        <div class="flex items-center gap-2">
+                            {{ $role->name }}
+                            @if($role->name === 'super-admin')
+                                <flux:badge size="sm" color="amber">系统</flux:badge>
+                            @endif
+                        </div>
+                    </flux:table.cell>
+                    <flux:table.cell class="text-sm">{{ $role->permissions->count() }}</flux:table.cell>
+                    <flux:table.cell class="text-sm text-zinc-500">{{ $role->created_at->format('Y-m-d H:i') }}</flux:table.cell>
+                    <flux:table.cell>
+                        <flux:button href="{{ route('admin.roles.edit', $role) }}" size="sm" variant="filled" class="mr-2">编辑</flux:button>
+                        @if($role->name !== 'super-admin')
+                        <flux:button size="sm" variant="danger"
+                            x-on:click="deleteId = {{ $role->id }}; deleteName = '{{ $role->name }}'; $flux.modal('delete-role').show()">
+                            删除
+                        </flux:button>
+                        @endif
+                    </flux:table.cell>
+                </flux:table.row>
+                @endforeach
+            </flux:table.rows>
+        </flux:table>
+    </flux:card>
+
+    <div class="mt-4">{{ $roles->links() }}</div>
+
+    <flux:modal name="delete-role" class="min-w-[22rem]">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">删除角色？</flux:heading>
+                <flux:text class="mt-2">
+                    确定要删除角色「<span x-text="deleteName"></span>」吗？
+                </flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">取消</flux:button>
+                </flux:modal.close>
+                <flux:button variant="danger" x-on:click="deleting = true; document.getElementById('delete-role-form-' + deleteId).submit();" x-bind:disabled="deleting">
+                    <span x-show="!deleting">删除角色</span>
+                    <span x-show="deleting" class="flex items-center gap-2">
+                        <flux:icon name="arrow-path" class="animate-spin" /> 删除中...
+                    </span>
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    @foreach($roles as $role)
+    @if($role->name !== 'super-admin')
+    <form id="delete-role-form-{{ $role->id }}" action="{{ route('admin.roles.destroy', $role) }}" method="POST" class="hidden">@csrf @method('DELETE')</form>
+    @endif
+    @endforeach
 </div>
-
-@if(session('success'))
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
-@endif
-
-<table class="w-full bg-white rounded shadow">
-    <thead>
-        <tr class="border-b bg-gray-50">
-            <th class="text-left px-4 py-3">角色名称</th>
-            <th class="text-left px-4 py-3">权限数</th>
-            <th class="text-left px-4 py-3">创建时间</th>
-            <th class="text-left px-4 py-3">操作</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($roles as $role)
-        <tr class="border-b hover:bg-gray-50">
-            <td class="px-4 py-3">
-                {{ $role->name }}
-                @if($role->name === 'super-admin')
-                    <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-0.5 rounded">系统</span>
-                @endif
-            </td>
-            <td class="px-4 py-3 text-sm">{{ $role->permissions->count() }}</td>
-            <td class="px-4 py-3 text-sm text-gray-500">{{ $role->created_at->format('Y-m-d H:i') }}</td>
-            <td class="px-4 py-3">
-                <a href="{{ route('admin.roles.edit', $role) }}" class="text-blue-600 hover:underline text-sm mr-3">编辑</a>
-                @if($role->name !== 'super-admin')
-                <form action="{{ route('admin.roles.destroy', $role) }}" method="POST" class="inline" onsubmit="return confirm('确定删除角色「{{ $role->name }}」？')">
-                    @csrf @method('DELETE')
-                    <button class="text-red-600 hover:underline text-sm">删除</button>
-                </form>
-                @endif
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
-{{ $roles->links() }}
 @endsection

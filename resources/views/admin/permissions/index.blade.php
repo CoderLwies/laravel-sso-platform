@@ -3,103 +3,121 @@
 @section('title', '权限管理')
 
 @section('content')
-<div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold">权限管理</h2>
-    <button onclick="showCreateForm()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">+ 新增权限</button>
-</div>
-
-@if(session('success'))
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
-@endif
-
-<!-- 新增权限表单 -->
-<div id="createForm" class="hidden bg-white rounded shadow p-4 mb-4 max-w-lg">
-    <form action="{{ route('admin.permissions.store') }}" method="POST">
-        @csrf
-        <div class="mb-3">
-            <label class="block text-sm font-medium mb-1">权限名称</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" placeholder="如 order:read、report:view" required>
-            <p class="text-xs text-gray-400 mt-1">格式：<code>模块:动作</code>，模块名建议为子系统英文标识</p>
+<div x-data="{ search: '', showCreate: false, creating: false, deleteId: null, deleteName: '', deleting: false }">
+    <div class="flex justify-between items-center mb-6">
+        <flux:heading size="xl">权限管理</flux:heading>
+        <div class="flex items-center gap-3">
+            <flux:input icon="magnifying-glass" placeholder="搜索权限..." x-model="search" class="w-64" />
+            <flux:button variant="primary" icon-trailing="plus" x-on:click="showCreate = !showCreate">新增权限</flux:button>
         </div>
-        <div class="mb-3">
-            <label class="block text-sm font-medium mb-1">归属子系统</label>
-            <select name="subsystem" class="w-full border rounded px-3 py-2">
-                <option value="">— 不指定（通用权限）—</option>
-                @foreach($subsystems as $sub)
-                    <option value="{{ $sub }}">{{ $sub }}</option>
-                @endforeach
-                <option value="__new__">+ 输入新子系统...</option>
-            </select>
-            <input type="text" id="newSubsystem" name="new_subsystem" class="w-full border rounded px-3 py-2 mt-2 hidden" placeholder="输入新的子系统名称">
-            <p class="text-xs text-gray-400 mt-1">已注册子系统的 OAuth Client 名称会自动出现在下拉中</p>
-        </div>
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">创建</button>
-        <button type="button" onclick="hideCreateForm()" class="text-gray-500 ml-2">取消</button>
-    </form>
-</div>
-
-<!-- 按子系统分组展示 -->
-@php
-    $grouped = $permissions->groupBy(function($p) { return $p->subsystem ?? '__通用__'; });
-@endphp
-
-@foreach($grouped as $subsystem => $perms)
-<div class="bg-white rounded shadow mb-6">
-    <div class="px-4 py-3 bg-gray-50 border-b font-semibold flex items-center gap-2">
-        @if($subsystem === '__通用__')
-            <span class="text-gray-500">📦 通用权限</span>
-        @else
-            <span>📂 {{ $subsystem }}</span>
-        @endif
-        <span class="text-xs text-gray-400 font-normal">({{ $perms->count() }} 项)</span>
     </div>
-    <table class="w-full text-sm">
-        <thead>
-            <tr class="border-b bg-gray-50">
-                <th class="text-left px-4 py-2">权限名称</th>
-                <th class="text-left px-4 py-2">创建时间</th>
-                <th class="text-left px-4 py-2">操作</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($perms as $perm)
-            <tr class="border-b hover:bg-gray-50">
-                <td class="px-4 py-2 font-mono text-sm">{{ $perm->name }}</td>
-                <td class="px-4 py-2 text-sm text-gray-500">{{ $perm->created_at->format('Y-m-d H:i') }}</td>
-                <td class="px-4 py-2">
-                    <form action="{{ route('admin.permissions.destroy', $perm) }}" method="POST" class="inline"
-                          onsubmit="return confirm('确定删除权限「{{ $perm->name }}」？')">
-                        @csrf @method('DELETE')
-                        <button class="text-red-600 hover:underline text-sm">删除</button>
-                    </form>
-                </td>
-            </tr>
-            @endforeach
-        </tbody>
-    </table>
+
+    {{-- 新增权限表单 --}}
+    <flux:card class="mb-6 max-w-lg" x-show="showCreate" x-cloak x-transition>
+        <div class="p-6">
+            <flux:heading size="sm" class="mb-4">新增权限</flux:heading>
+            <form action="{{ route('admin.permissions.store') }}" method="POST" x-on:submit="creating = true">
+                @csrf
+                <flux:field class="mb-4">
+                    <flux:label>权限名称</flux:label>
+                    <flux:input type="text" name="name" placeholder="如 order:read、report:view" required />
+                    <flux:error name="name" />
+                    <flux:text size="xs" variant="subtle">格式：<code>模块:动作</code>，模块名建议为子系统英文标识</flux:text>
+                </flux:field>
+
+                <flux:field class="mb-6">
+                    <flux:label>归属子系统</flux:label>
+                    <flux:select name="subsystem" x-data x-on:change="$el.value === '__new__' ? $refs.newSub.classList.remove('hidden') : $refs.newSub.classList.add('hidden')">
+                        <flux:select.option value="">— 不指定（通用权限）—</flux:select.option>
+                        @foreach($subsystems as $sub)
+                            <flux:select.option value="{{ $sub }}">{{ $sub }}</flux:select.option>
+                        @endforeach
+                        <flux:select.option value="__new__">+ 输入新子系统...</flux:select.option>
+                    </flux:select>
+                    <flux:input type="text" x-ref="newSub" name="new_subsystem" class="mt-2 hidden" placeholder="输入新的子系统名称" />
+                </flux:field>
+
+                <div class="flex gap-2">
+                    <flux:button type="submit" variant="primary" x-bind:disabled="creating">
+                        <span x-show="!creating">创建</span>
+                        <span x-show="creating" class="flex items-center gap-2">
+                            <flux:icon name="arrow-path" class="animate-spin" /> 创建中...
+                        </span>
+                    </flux:button>
+                    <flux:button type="button" variant="filled" x-on:click="showCreate = false">取消</flux:button>
+                </div>
+            </form>
+        </div>
+    </flux:card>
+
+    @php
+        $grouped = $permissions->groupBy(function($p) { return $p->subsystem ?? '__通用__'; });
+    @endphp
+
+    @foreach($grouped as $subsystem => $perms)
+    <flux:card class="mb-4" x-data="{ items: '{{ $perms->pluck('name')->map(fn($n) => strtolower($n))->implode(',') }}' }" x-show="!search || items.includes(search.toLowerCase())">
+        <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-700 flex items-center gap-2">
+            @if($subsystem === '__通用__')
+                <flux:text size="sm" class="font-medium" variant="subtle">通用权限</flux:text>
+            @else
+                <flux:text size="sm" class="font-medium">{{ $subsystem }}</flux:text>
+            @endif
+            <flux:badge size="sm" color="zinc">{{ $perms->count() }} 项</flux:badge>
+        </div>
+
+        <flux:table>
+            <flux:table.columns>
+                <flux:table.column>权限名称</flux:table.column>
+                <flux:table.column>创建时间</flux:table.column>
+                <flux:table.column>操作</flux:table.column>
+            </flux:table.columns>
+            <flux:table.rows>
+                @foreach($perms as $perm)
+                <flux:table.row x-data="{ item: '{{ strtolower($perm->name) }}' }" x-show="!search || item.includes(search.toLowerCase())">
+                    <flux:table.cell class="font-mono text-sm">{{ $perm->name }}</flux:table.cell>
+                    <flux:table.cell class="text-sm text-zinc-500">{{ $perm->created_at->format('Y-m-d H:i') }}</flux:table.cell>
+                    <flux:table.cell>
+                        <flux:button size="sm" variant="danger"
+                            x-on:click="deleteId = {{ $perm->id }}; deleteName = '{{ $perm->name }}'; $flux.modal('delete-perm').show()">
+                            删除
+                        </flux:button>
+                    </flux:table.cell>
+                </flux:table.row>
+                @endforeach
+            </flux:table.rows>
+        </flux:table>
+    </flux:card>
+    @endforeach
+
+    <div class="mt-4">{{ $permissions->links() }}</div>
+
+    <flux:modal name="delete-perm" class="min-w-[22rem]">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">删除权限？</flux:heading>
+                <flux:text class="mt-2">
+                    确定要删除权限「<span x-text="deleteName"></span>」吗？
+                </flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">取消</flux:button>
+                </flux:modal.close>
+                <flux:button variant="danger" x-on:click="deleting = true; document.getElementById('delete-perm-form-' + deleteId).submit();" x-bind:disabled="deleting">
+                    <span x-show="!deleting">删除权限</span>
+                    <span x-show="deleting" class="flex items-center gap-2">
+                        <flux:icon name="arrow-path" class="animate-spin" /> 删除中...
+                    </span>
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    @foreach($grouped as $perms)
+    @foreach($perms as $perm)
+    <form id="delete-perm-form-{{ $perm->id }}" action="{{ route('admin.permissions.destroy', $perm) }}" method="POST" class="hidden">@csrf @method('DELETE')</form>
+    @endforeach
+    @endforeach
 </div>
-@endforeach
-
-{{ $permissions->links() }}
-
-<script>
-function showCreateForm() {
-    document.getElementById('createForm').classList.remove('hidden');
-}
-function hideCreateForm() {
-    document.getElementById('createForm').classList.add('hidden');
-}
-document.querySelector('select[name="subsystem"]').addEventListener('change', function() {
-    const newInput = document.getElementById('newSubsystem');
-    if (this.value === '__new__') {
-        newInput.classList.remove('hidden');
-        newInput.name = 'subsystem';
-        this.name = '';
-    } else {
-        newInput.classList.add('hidden');
-        newInput.name = '';
-        this.name = 'subsystem';
-    }
-});
-</script>
 @endsection

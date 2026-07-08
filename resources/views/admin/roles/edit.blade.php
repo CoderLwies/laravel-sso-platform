@@ -3,51 +3,56 @@
 @section('title', '编辑角色')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.roles.index') }}" class="text-blue-600 hover:underline">&larr; 返回角色列表</a>
-</div>
+<flux:breadcrumbs class="mb-6">
+    <flux:breadcrumbs.item href="{{ route('admin.roles.index') }}">角色管理</flux:breadcrumbs.item>
+    <flux:breadcrumbs.item>{{ $role->name }}</flux:breadcrumbs.item>
+</flux:breadcrumbs>
 
-<div class="bg-white rounded shadow p-6">
-    <h2 class="text-2xl font-bold mb-4">编辑角色：{{ $role->name }}</h2>
+@if($errors->any())
+    <flux:callout icon="exclamation-triangle" color="red" class="mb-4">{{ $errors->first() }}</flux:callout>
+@endif
 
-    @if($errors->any())
-        <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">{{ $errors->first() }}</div>
-    @endif
+<flux:card class="p-6" x-data="{ submitting: false }">
+    <flux:heading size="lg" class="mb-4">编辑角色：{{ $role->name }}</flux:heading>
 
-    <form action="{{ route('admin.roles.update', $role) }}" method="POST">
+    <form action="{{ route('admin.roles.update', $role) }}" method="POST" x-on:submit="submitting = true">
         @csrf @method('PUT')
 
-        <div class="mb-4 max-w-md">
-            <label class="block text-sm font-medium mb-1">角色名称</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" value="{{ old('name', $role->name) }}" {{ $role->name === 'super-admin' ? 'disabled' : '' }}>
-            @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+        <flux:field class="mb-6 max-w-md">
+            <flux:label>角色名称</flux:label>
+            <flux:input type="text" name="name" value="{{ old('name', $role->name) }}" :disabled="$role->name === 'super-admin'" />
+            <flux:error name="name" />
+        </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-2">权限（按子系统分组）</label>
+        <div class="mb-6">
+            <flux:heading size="sm" class="mb-3">权限（按子系统分组）</flux:heading>
             @php $grouped = $permissions->groupBy(function($p) { return $p->subsystem ?? '__通用__'; }); @endphp
             @foreach($grouped as $subsystem => $perms)
-            <div class="mb-4 border rounded">
-                <div class="px-3 py-2 bg-gray-50 border-b font-medium text-sm">
-                    @if($subsystem === '__通用__') 📦 通用权限
-                    @else 📂 {{ $subsystem }}
-                    @endif
-                    <span class="text-xs text-gray-400 font-normal ml-1">({{ $perms->count() }})</span>
+            <flux:card class="mb-4" variant="outline">
+                <div class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-700">
+                    <flux:text size="sm" class="font-medium">
+                        @if($subsystem === '__通用__') 通用权限
+                        @else {{ $subsystem }}
+                        @endif
+                        <flux:text size="xs" variant="subtle">({{ $perms->count() }})</flux:text>
+                    </flux:text>
                 </div>
-                <div class="p-3 grid grid-cols-3 gap-2">
+                <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     @foreach($perms as $perm)
-                    <label class="flex items-center gap-2 text-sm">
-                        <input type="checkbox" name="permissions[]" value="{{ $perm->id }}"
-                            {{ in_array($perm->id, $rolePermissions) ? 'checked' : '' }}>
-                        <code class="text-xs">{{ $perm->name }}</code>
-                    </label>
+                    <flux:checkbox :label="$perm->name" name="permissions[]" value="{{ $perm->id }}"
+                        :checked="in_array($perm->id, $rolePermissions)" />
                     @endforeach
                 </div>
-            </div>
+            </flux:card>
             @endforeach
         </div>
 
-        <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">保存修改</button>
+        <flux:button type="submit" variant="primary" x-bind:disabled="submitting">
+            <span x-show="!submitting">保存修改</span>
+            <span x-show="submitting" class="flex items-center gap-2">
+                <flux:icon name="arrow-path" class="animate-spin" /> 保存中...
+            </span>
+        </flux:button>
     </form>
-</div>
+</flux:card>
 @endsection

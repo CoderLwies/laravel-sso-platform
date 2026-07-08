@@ -3,43 +3,40 @@
 @section('title', '子系统管理')
 
 @section('content')
-<div class="flex justify-between items-center mb-6">
-    <h2 class="text-2xl font-bold">子系统管理</h2>
-    <a href="{{ route('admin.clients.create') }}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-        + 新增子系统
-    </a>
-</div>
-
-@if(session('success'))
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-        {{ session('success') }}
+<div x-data="{ search: '' }">
+    <div class="flex justify-between items-center mb-6">
+        <flux:heading size="xl">子系统管理</flux:heading>
+        <div class="flex items-center gap-3">
+            <flux:input icon="magnifying-glass" placeholder="搜索子系统..." x-model="search" class="w-64" />
+            <flux:button href="{{ route('admin.clients.create') }}" variant="primary" icon-trailing="plus">新增子系统</flux:button>
+        </div>
     </div>
-@endif
 
-<table class="w-full bg-white rounded shadow">
-    <thead>
-        <tr class="border-b bg-gray-50">
-            <th class="text-left px-4 py-3">名称</th>
-            <th class="text-left px-4 py-3">Client ID</th>
-            <th class="text-left px-4 py-3">回调地址</th>
-            <th class="text-left px-4 py-3">创建时间</th>
-            <th class="text-left px-4 py-3">操作</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($clients as $client)
-        <tr class="border-b hover:bg-gray-50">
-            <td class="px-4 py-3">{{ $client->name }}</td>
-            <td class="px-4 py-3 text-sm font-mono">{{ substr($client->id, 0, 8) }}...</td>
-            <td class="px-4 py-3 text-sm text-gray-500">{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}</td>
-            <td class="px-4 py-3 text-sm text-gray-500">{{ $client->created_at->format('Y-m-d H:i') }}</td>
-            <td class="px-4 py-3">
-                <a href="{{ route('admin.clients.show', $client) }}" class="text-blue-600 hover:underline text-sm">详情</a>
-            </td>
-        </tr>
-        @endforeach
-    </tbody>
-</table>
+    <flux:card>
+        <flux:table>
+            <flux:table.columns>
+                <flux:table.column>名称</flux:table.column>
+                <flux:table.column>Client ID</flux:table.column>
+                <flux:table.column>回调地址</flux:table.column>
+                <flux:table.column>创建时间</flux:table.column>
+                <flux:table.column>操作</flux:table.column>
+            </flux:table.columns>
+            <flux:table.rows>
+                @foreach($clients as $client)
+                <flux:table.row x-data="{ item: '{{ strtolower($client->name) }}' }" x-show="!search || item.includes(search.toLowerCase())">
+                    <flux:table.cell>{{ $client->name }}</flux:table.cell>
+                    <flux:table.cell class="font-mono text-sm">{{ substr($client->id, 0, 8) }}...</flux:table.cell>
+                    <flux:table.cell class="text-sm text-zinc-500">{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}</flux:table.cell>
+                    <flux:table.cell class="text-sm text-zinc-500">{{ $client->created_at->format('Y-m-d H:i') }}</flux:table.cell>
+                    <flux:table.cell>
+                        <flux:button href="{{ route('admin.clients.show', $client) }}" size="sm" variant="filled">详情</flux:button>
+                    </flux:table.cell>
+                </flux:table.row>
+                @endforeach
+            </flux:table.rows>
+        </flux:table>
+    </flux:card>
 
-{{ $clients->links() }}
+    <div class="mt-4">{{ $clients->links() }}</div>
+</div>
 @endsection

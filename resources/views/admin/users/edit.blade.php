@@ -3,54 +3,64 @@
 @section('title', '编辑用户')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.users.show', $user) }}" class="text-blue-600 hover:underline">&larr; 返回用户详情</a>
-</div>
+<div x-data="{ saving: false, resetting: false }">
+    <flux:breadcrumbs class="mb-6">
+        <flux:breadcrumbs.item href="{{ route('admin.users.index') }}">用户管理</flux:breadcrumbs.item>
+        <flux:breadcrumbs.item href="{{ route('admin.users.show', $user) }}">{{ $user->name }}</flux:breadcrumbs.item>
+        <flux:breadcrumbs.item>编辑</flux:breadcrumbs.item>
+    </flux:breadcrumbs>
 
-<div class="bg-white rounded shadow p-6 max-w-lg">
-    <h2 class="text-2xl font-bold mb-4">编辑用户</h2>
+    <flux:card class="max-w-lg p-6">
+        <flux:heading size="lg" class="mb-4">编辑用户</flux:heading>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
-    @endif
+        <form action="{{ route('admin.users.update', $user) }}" method="POST" x-on:submit="saving = true">
+            @csrf @method('PUT')
 
-    <form action="{{ route('admin.users.update', $user) }}" method="POST">
-        @csrf @method('PUT')
+            <flux:field class="mb-4">
+                <flux:label>姓名</flux:label>
+                <flux:input type="text" name="name" value="{{ old('name', $user->name) }}" required />
+                <flux:error name="name" />
+            </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">姓名</label>
-            <input type="text" name="name" class="w-full border rounded px-3 py-2" value="{{ old('name', $user->name) }}" required>
-            @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+            <flux:field class="mb-6">
+                <flux:label>邮箱</flux:label>
+                <flux:input type="email" name="email" value="{{ old('email', $user->email) }}" required />
+                <flux:error name="email" />
+            </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">邮箱</label>
-            <input type="email" name="email" class="w-full border rounded px-3 py-2" value="{{ old('email', $user->email) }}" required>
-            @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+            <flux:button type="submit" variant="primary" x-bind:disabled="saving">
+                <span x-show="!saving">保存修改</span>
+                <span x-show="saving" class="flex items-center gap-2">
+                    <flux:icon name="arrow-path" class="animate-spin" /> 保存中...
+                </span>
+            </flux:button>
+        </form>
 
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">保存修改</button>
-    </form>
+        <flux:separator class="my-6" />
 
-    <hr class="my-6">
+        <flux:heading size="sm" class="mb-3">重置密码</flux:heading>
 
-    <h3 class="font-semibold mb-3">重置密码</h3>
+        <form action="{{ route('admin.users.update-password', $user) }}" method="POST" x-on:submit="resetting = true">
+            @csrf
 
-    <form action="{{ route('admin.users.update-password', $user) }}" method="POST">
-        @csrf
+            <flux:field class="mb-4">
+                <flux:label>新密码</flux:label>
+                <flux:input type="password" name="password" required />
+                <flux:error name="password" />
+            </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">新密码</label>
-            <input type="password" name="password" class="w-full border rounded px-3 py-2" required>
-            @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
-        </div>
+            <flux:field class="mb-6">
+                <flux:label>确认新密码</flux:label>
+                <flux:input type="password" name="password_confirmation" required />
+            </flux:field>
 
-        <div class="mb-4">
-            <label class="block text-sm font-medium mb-1">确认新密码</label>
-            <input type="password" name="password_confirmation" class="w-full border rounded px-3 py-2" required>
-        </div>
-
-        <button type="submit" class="bg-yellow-600 text-white px-4 py-2 rounded hover:bg-yellow-700">重置密码</button>
-    </form>
+            <flux:button type="submit" variant="danger" x-bind:disabled="resetting">
+                <span x-show="!resetting">重置密码</span>
+                <span x-show="resetting" class="flex items-center gap-2">
+                    <flux:icon name="arrow-path" class="animate-spin" /> 重置中...
+                </span>
+            </flux:button>
+        </form>
+    </flux:card>
 </div>
 @endsection

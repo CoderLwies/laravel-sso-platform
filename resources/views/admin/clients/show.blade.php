@@ -3,49 +3,69 @@
 @section('title', '子系统详情')
 
 @section('content')
-<div class="mb-6">
-    <a href="{{ route('admin.clients.index') }}" class="text-blue-600 hover:underline">&larr; 返回列表</a>
-</div>
+<div x-data="{ deleting: false }">
+    <flux:breadcrumbs class="mb-6">
+        <flux:breadcrumbs.item href="{{ route('admin.clients.index') }}">子系统管理</flux:breadcrumbs.item>
+        <flux:breadcrumbs.item>{{ $client->name }}</flux:breadcrumbs.item>
+    </flux:breadcrumbs>
 
-<div class="bg-white rounded shadow p-6">
-    <h2 class="text-2xl font-bold mb-4">{{ $client->name }}</h2>
+    <flux:card class="p-6">
+        <flux:heading size="lg" class="mb-4">{{ $client->name }}</flux:heading>
 
-    @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">{{ session('success') }}</div>
-    @endif
+        <div class="space-y-4">
+            <flux:field>
+                <flux:label>Client ID</flux:label>
+                <flux:input value="{{ $client->id }}" readonly copyable />
+            </flux:field>
 
-    <div class="space-y-4">
-        <div>
-            <label class="block text-sm text-gray-500 mb-1">Client ID</label>
-            <code class="bg-gray-100 px-3 py-2 rounded block font-mono text-sm">{{ $client->id }}</code>
+            <flux:field>
+                <flux:label>Client Secret</flux:label>
+                <flux:input value="{{ $client->secret }}" readonly copyable />
+                <flux:text size="sm" variant="subtle" class="text-amber-600">请立即保存，关闭后将不再显示</flux:text>
+            </flux:field>
+
+            <flux:field>
+                <flux:label>回调地址 (Redirect URI)</flux:label>
+                <flux:input value="{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}" readonly />
+            </flux:field>
         </div>
-        <div>
-            <label class="block text-sm text-gray-500 mb-1">Client Secret</label>
-            <code class="bg-gray-100 px-3 py-2 rounded block font-mono text-sm">{{ $client->secret }}</code>
-            <p class="text-xs text-yellow-600 mt-1">⚠️ 请立即保存，关闭后将不再显示</p>
-        </div>
-        <div>
-            <label class="block text-sm text-gray-500 mb-1">回调地址 (Redirect URI)</label>
-            <code class="bg-gray-100 px-3 py-2 rounded block font-mono text-sm">{{ $client->getRawOriginal('redirect_uris') ? (json_decode($client->getRawOriginal('redirect_uris'), true)[0] ?? '-') : '-' }}</code>
-        </div>
-    </div>
 
-    <div class="mt-6 border-t pt-4">
-        <h3 class="font-semibold mb-2">OIDC 配置信息</h3>
-        <div class="bg-gray-50 p-4 rounded text-sm">
+        <flux:separator class="my-6" />
+
+        <flux:heading size="sm" class="mb-3">OIDC 配置信息</flux:heading>
+        <div class="bg-zinc-50 dark:bg-zinc-800 p-4 rounded-lg text-sm space-y-1">
             <p>Issuer URI: <code class="font-mono">{{ url('/') }}</code></p>
             <p>Authorization Endpoint: <code class="font-mono">{{ url('/oauth/authorize') }}</code></p>
             <p>Token Endpoint: <code class="font-mono">{{ url('/oauth/token') }}</code></p>
             <p>UserInfo Endpoint: <code class="font-mono">{{ url('/oauth/userinfo') }}</code></p>
         </div>
-    </div>
 
-    <div class="mt-6 pt-4 border-t">
-        <form action="{{ route('admin.clients.destroy', $client) }}" method="POST"
-              onsubmit="return confirm('确定移除该子系统？所有已颁发的 Token 将失效。')">
-            @csrf @method('DELETE')
-            <button class="text-red-600 hover:underline text-sm">移除子系统</button>
-        </form>
-    </div>
+        <flux:separator class="my-6" />
+
+        <flux:button variant="danger" size="sm" x-on:click="$flux.modal('delete-client').show()">移除子系统</flux:button>
+    </flux:card>
+
+    <flux:modal name="delete-client" class="min-w-[22rem]">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">移除子系统？</flux:heading>
+                <flux:text class="mt-2">确定要移除「{{ $client->name }}」吗？所有已颁发的 Token 将失效。</flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">取消</flux:button>
+                </flux:modal.close>
+                <flux:button variant="danger" x-on:click="deleting = true; document.getElementById('delete-client-form').submit();" x-bind:disabled="deleting">
+                    <span x-show="!deleting">确认移除</span>
+                    <span x-show="deleting" class="flex items-center gap-2">
+                        <flux:icon name="arrow-path" class="animate-spin" /> 移除中...
+                    </span>
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    <form id="delete-client-form" action="{{ route('admin.clients.destroy', $client) }}" method="POST" class="hidden">@csrf @method('DELETE')</form>
 </div>
 @endsection
