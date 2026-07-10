@@ -2,10 +2,10 @@
 
 namespace Tests\Feature\Admin;
 
-use Tests\TestCase;
 use App\Models\User;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
 
 class RoleManagementTest extends TestCase
 {
@@ -14,7 +14,9 @@ class RoleManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Role::firstOrCreate(['name' => 'super-admin']);
         $this->admin = User::factory()->create();
+        $this->admin->assignRole('super-admin');
     }
 
     public function test_admin_can_view_roles(): void
@@ -48,7 +50,7 @@ class RoleManagementTest extends TestCase
 
     public function test_super_admin_role_cannot_be_deleted(): void
     {
-        $role = Role::create(['name' => 'super-admin']);
+        $role = Role::findOrCreate('super-admin');
         $response = $this->actingAs($this->admin)->delete("/admin/roles/{$role->id}");
         $response->assertSessionHasErrors();
         $this->assertDatabaseHas('roles', ['name' => 'super-admin']);

@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use Spatie\Permission\Models\Permission;
+use App\Services\AuditService;
 use Illuminate\Http\Request;
 use Laravel\Passport\Client;
+use Spatie\Permission\Models\Permission;
 
 class PermissionController extends Controller
 {
@@ -17,6 +18,7 @@ class PermissionController extends Controller
             ->pluck('subsystem')
             ->sort()
             ->values();
+
         return view('admin.permissions.index', compact('permissions', 'subsystems'));
     }
 
@@ -33,12 +35,18 @@ class PermissionController extends Controller
             'guard_name' => 'web',
         ]);
 
+        app(AuditService::class)->permissionCreated($data['name']);
+
         return redirect()->route('admin.permissions.index')->with('success', '权限点创建成功');
     }
 
     public function destroy(Permission $permission)
     {
+        $name = $permission->name;
         $permission->delete();
+
+        app(AuditService::class)->permissionDeleted($name);
+
         return redirect()->route('admin.permissions.index')->with('success', '权限点已删除');
     }
 
@@ -47,6 +55,7 @@ class PermissionController extends Controller
     {
         $clients = Client::whereNotNull('owner_id')->get()->pluck('name', 'id');
         $fromPermissions = Permission::whereNotNull('subsystem')->distinct()->pluck('subsystem');
+
         return response()->json([
             'clients' => $clients,
             'tags' => $fromPermissions,

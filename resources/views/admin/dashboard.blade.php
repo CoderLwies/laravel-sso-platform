@@ -18,7 +18,7 @@
             </div>
             <span class="text-xs font-medium text-zinc-400">总计</span>
         </div>
-        <div class="text-3xl font-bold">{{ \Laravel\Passport\Client::count() }}</div>
+        <div class="text-3xl font-bold">{{ $stats['clients'] }}</div>
         <div class="text-sm text-zinc-500 mt-1">已注册子系统</div>
     </div>
 
@@ -30,7 +30,7 @@
             </div>
             <span class="text-xs font-medium text-zinc-400">总计</span>
         </div>
-        <div class="text-3xl font-bold">{{ \App\Models\User::count() }}</div>
+        <div class="text-3xl font-bold">{{ $stats['users'] }}</div>
         <div class="text-sm text-zinc-500 mt-1">注册用户</div>
     </div>
 
@@ -42,7 +42,7 @@
             </div>
             <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">今日</span>
         </div>
-        <div class="text-3xl font-bold">{{ \App\Models\User::whereDate('last_login_at', today())->count() }}</div>
+        <div class="text-3xl font-bold">{{ $stats['today_logins'] }}</div>
         <div class="text-sm text-zinc-500 mt-1">今日登录</div>
     </div>
 
@@ -57,7 +57,7 @@
                 <span class="text-xs font-medium text-zinc-400">在线</span>
             </span>
         </div>
-        <div class="text-3xl font-bold">{{ DB::table('sessions')->whereNotNull('user_id')->count() }}</div>
+        <div class="text-3xl font-bold">{{ $stats['active_sessions'] }}</div>
         <div class="text-sm text-zinc-500 mt-1">活跃会话</div>
     </div>
 </div>
@@ -83,7 +83,7 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse(\App\Models\AuditLog::with('user')->latest()->take(10)->get() as $log)
+                @forelse($recentLogs as $log)
                 <tr class="border-b border-zinc-100 dark:border-zinc-800/50 hover:bg-zinc-50 dark:hover:bg-zinc-800/30 transition-colors">
                     <td class="px-5 py-3 text-zinc-500 text-xs">{{ $log->created_at->format('H:i:s') }}</td>
                     <td class="px-5 py-3">{{ $log->user?->name ?? '系统' }}</td>
@@ -91,6 +91,7 @@
                         @php
                             $actionColor = match($log->action) {
                                 'login' => 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400',
+                                'login_failed' => 'bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-400',
                                 'token_issue' => 'bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400',
                                 'role_change' => 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400',
                                 default => 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400',

@@ -34,14 +34,20 @@ class AuthController extends Controller
             return redirect()->intended('/admin');
         }
 
+        app(AuditService::class)->loginFailed($request->email, $request);
+
         return back()->withErrors(['email' => '邮箱或密码不正确']);
     }
 
     public function logout(Request $request)
     {
+        $user = Auth::user();
+        app(AuditService::class)->logout($user);
+
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/login');
     }
 }

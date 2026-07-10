@@ -2,10 +2,9 @@
 
 namespace Tests\Feature\Api;
 
-use Tests\TestCase;
 use App\Models\User;
-use App\Services\TokenService;
-use Laravel\Passport\Client;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
 
 class AuthTest extends TestCase
 {
@@ -14,9 +13,11 @@ class AuthTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Role::firstOrCreate(['name' => 'super-admin']);
         $this->user = User::factory()->create([
             'password' => bcrypt('password'),
         ]);
+        $this->user->assignRole('super-admin');
     }
 
     public function test_login_page_loads(): void

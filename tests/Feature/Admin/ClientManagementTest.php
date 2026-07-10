@@ -2,10 +2,11 @@
 
 namespace Tests\Feature\Admin;
 
-use Tests\TestCase;
 use App\Models\User;
-use Laravel\Passport\Client;
 use Illuminate\Support\Str;
+use Laravel\Passport\Client;
+use Spatie\Permission\Models\Role;
+use Tests\TestCase;
 
 class ClientManagementTest extends TestCase
 {
@@ -14,7 +15,9 @@ class ClientManagementTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Role::firstOrCreate(['name' => 'super-admin']);
         $this->admin = User::factory()->create();
+        $this->admin->assignRole('super-admin');
     }
 
     public function test_client_list_requires_auth(): void

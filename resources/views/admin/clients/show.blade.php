@@ -3,14 +3,17 @@
 @section('title', '子系统详情')
 
 @section('content')
-<div x-data="{ deleting: false }">
+<div x-data="{ deleting: false, regenerating: false }">
     <flux:breadcrumbs class="mb-6">
         <flux:breadcrumbs.item href="{{ route('admin.clients.index') }}">子系统管理</flux:breadcrumbs.item>
         <flux:breadcrumbs.item>{{ $client->name }}</flux:breadcrumbs.item>
     </flux:breadcrumbs>
 
     <flux:card class="p-6">
-        <flux:heading size="lg" class="mb-4">{{ $client->name }}</flux:heading>
+        <div class="flex items-center justify-between mb-4">
+            <flux:heading size="lg">{{ $client->name }}</flux:heading>
+            <flux:button href="{{ route('admin.clients.edit', $client) }}" size="sm" variant="filled">编辑</flux:button>
+        </div>
 
         <div class="space-y-4">
             <flux:field>
@@ -21,7 +24,10 @@
             <flux:field>
                 <flux:label>Client Secret</flux:label>
                 <flux:input value="{{ $client->secret }}" readonly copyable />
-                <flux:text size="sm" variant="subtle" class="text-amber-600">请立即保存，关闭后将不再显示</flux:text>
+                <div class="flex items-center gap-2 mt-1">
+                    <flux:text size="sm" variant="subtle" class="text-amber-600">请立即保存，关闭后将不再显示</flux:text>
+                    <flux:button size="xs" variant="ghost" x-on:click="$flux.modal('regenerate-secret').show()">重新生成</flux:button>
+                </div>
             </flux:field>
 
             <flux:field>
@@ -45,6 +51,29 @@
         <flux:button variant="danger" size="sm" x-on:click="$flux.modal('delete-client').show()">移除子系统</flux:button>
     </flux:card>
 
+    {{-- 重新生成 Secret 确认弹窗 --}}
+    <flux:modal name="regenerate-secret" class="min-w-[22rem]">
+        <div class="space-y-6">
+            <div>
+                <flux:heading size="lg">重新生成 Secret？</flux:heading>
+                <flux:text class="mt-2">旧的 Client Secret 将立即失效，所有使用旧 Secret 的子系统需要更新配置。</flux:text>
+            </div>
+            <div class="flex gap-2">
+                <flux:spacer />
+                <flux:modal.close>
+                    <flux:button variant="ghost">取消</flux:button>
+                </flux:modal.close>
+                <flux:button variant="primary" x-on:click="regenerating = true; document.getElementById('regenerate-form').submit();" x-bind:disabled="regenerating">
+                    <span x-show="!regenerating">确认重新生成</span>
+                    <span x-show="regenerating" class="flex items-center gap-2">
+                        <flux:icon name="arrow-path" class="animate-spin" /> 生成中...
+                    </span>
+                </flux:button>
+            </div>
+        </div>
+    </flux:modal>
+
+    {{-- 删除确认弹窗 --}}
     <flux:modal name="delete-client" class="min-w-[22rem]">
         <div class="space-y-6">
             <div>
@@ -67,5 +96,6 @@
     </flux:modal>
 
     <form id="delete-client-form" action="{{ route('admin.clients.destroy', $client) }}" method="POST" class="hidden">@csrf @method('DELETE')</form>
+    <form id="regenerate-form" action="{{ route('admin.clients.regenerate-secret', $client) }}" method="POST" class="hidden">@csrf</form>
 </div>
 @endsection

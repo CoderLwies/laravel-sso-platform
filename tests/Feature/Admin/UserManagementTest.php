@@ -2,19 +2,22 @@
 
 namespace Tests\Feature\Admin;
 
-use Tests\TestCase;
 use App\Models\User;
 use Spatie\Permission\Models\Role;
+use Tests\TestCase;
 
 class UserManagementTest extends TestCase
 {
     private User $admin;
+
     private User $targetUser;
 
     protected function setUp(): void
     {
         parent::setUp();
+        Role::firstOrCreate(['name' => 'super-admin']);
         $this->admin = User::factory()->create();
+        $this->admin->assignRole('super-admin');
         $this->targetUser = User::factory()->create();
     }
 
